@@ -119,6 +119,8 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 .grow button{flex:0 0 auto;background:var(--card);color:var(--tx);border:1.5px solid var(--ac);border-radius:8px;font-size:11px;font-weight:700;padding:0 8px}
 .gstat{font-size:10px;color:var(--mut);margin-top:6px;min-height:12px;overflow-wrap:anywhere}
 .gopenrow{margin-top:18px;text-align:center}#gopen{background:none;border:0;color:var(--mut);font-size:11px;text-decoration:underline;padding:4px}
+.tsbox{position:fixed;right:10px;bottom:10px;z-index:9;display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--bd);border-radius:20px;padding:4px 8px;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tsbox button{background:none;border:0;color:var(--tx);font-size:15px;font-weight:900;padding:4px 6px}.tsbox span{font-size:11px;font-weight:700;color:var(--mut);min-width:34px;text-align:center}
 </style></head><body>
 <div class="top"><div class="dcol" id="dcol"><span class="dt" id="dt"></span><span class="dow" id="dow"></span></div>
 <div class="hr"></div><div class="crow2"><div class="clock" id="clk">--:--:--</div><button id="zbtn">UTC</button></div></div>
@@ -145,6 +147,7 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 <div class="gstat" id="gstat"></div></div>
 <div class="gopenrow"><button id="gopen">⚙ Google 연동 설정</button></div>
 <div class="schb"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div>
+<div class="tsbox"><button id="tsm">A−</button><span id="tsl">125%</span><button id="tsp">A+</button></div>
 <script>
 var INIT=["RF312/311","RF318/317","RF306/305"],cur=0,zone="utc",day=new Date(),S={recs:{},cfg:[{from:0,flights:INIT.slice()}],unit:"kg"};
 var K=2.20462,$=function(i){return document.getElementById(i)};
@@ -329,8 +332,11 @@ function monthMove(n){var y=day.getFullYear(),m=day.getMonth()+n,d=day.getDate()
 el.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 el.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))monthMove(dy<0?1:-1)},{passive:true});
 el.addEventListener("wheel",function(e){e.preventDefault();var t=Date.now();if(t-lt<250)return;lt=t;monthMove(e.deltaY>0?1:-1)},{passive:false})})();
-function fitZoom(){var w=document.documentElement.clientWidth||window.innerWidth,z=w>600?Math.min(1.8,w/560):1,b=document.body;document.documentElement.style.zoom="";b.style.transformOrigin="top center";b.style.transform=z>1?"scale("+z+")":""}
+var TS=parseFloat((function(){try{return localStorage.getItem("rf_scale")}catch(e){return null}})());if(!(TS>0))TS=1.25;
+function fitZoom(){var w=window.innerWidth||document.documentElement.clientWidth,base=w>600?Math.min(1.8,w/560):1;document.documentElement.style.zoom=base*TS;document.body.style.transform="";var l=$("tsl");if(l)l.textContent=Math.round(TS*100)+"%"}
+function tsStep(d){TS=Math.max(0.8,Math.min(2.2,Math.round((TS+d)*100)/100));try{localStorage.setItem("rf_scale",TS)}catch(e){}fitZoom()}
 window.addEventListener("resize",fitZoom);fitZoom();
+$("tsm").onclick=function(){tsStep(-0.1)};$("tsp").onclick=function(){tsStep(0.1)};
 
 /* ===== Google 직접 연동 (Gmail REST + Google Identity Services) ===== */
 var GTOKEN=null,GEXP=0;
