@@ -118,6 +118,7 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 .grow{display:flex;gap:6px;margin-top:6px}.grow input{flex:1;min-width:0;font-size:11px;padding:6px 6px;text-align:left}
 .grow button{flex:0 0 auto;background:var(--card);color:var(--tx);border:1.5px solid var(--ac);border-radius:8px;font-size:11px;font-weight:700;padding:0 8px}
 .gstat{font-size:10px;color:var(--mut);margin-top:6px;min-height:12px;overflow-wrap:anywhere}
+.gopenrow{margin-top:18px;text-align:center}#gopen{background:none;border:0;color:var(--mut);font-size:11px;text-decoration:underline;padding:4px}
 </style></head><body>
 <div class="top"><div class="dcol" id="dcol"><span class="dt" id="dt"></span><span class="dow" id="dow"></span></div>
 <div class="hr"></div><div class="crow2"><div class="clock" id="clk">--:--:--</div><button id="zbtn">UTC</button></div></div>
@@ -139,9 +140,10 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 <div class="df"><div class="dh"><b id="ctitle">CMS Warning</b><button id="cbtn">CMS 조회</button></div><div class="dstat" id="cstat"></div><div id="cbody"></div></div>
 <div class="df"><div class="dh"><b id="ftitle">Fuel order · CKTS KIX</b><button id="fbtn">메일 확인</button></div><div class="dstat" id="fstat"></div><div id="fbody"></div></div>
 <div class="hint" id="hint"></div>
-<div class="gset"><b>Google 연동 (Gmail 읽기 전용)</b>
+<div class="gset" id="gset"><b>Google 연동 (Gmail 읽기 전용)</b>
 <div class="grow"><input id="gcid" placeholder="Client ID  (....apps.googleusercontent.com)" autocomplete="off" spellcheck="false"><button id="gsave">저장</button><button id="gtest">연결 확인</button></div>
 <div class="gstat" id="gstat"></div></div>
+<div class="gopenrow"><button id="gopen">⚙ Google 연동 설정</button></div>
 <div class="schb"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div>
 <script>
 var INIT=["RF312/311","RF318/317","RF306/305"],cur=0,zone="utc",day=new Date(),S={recs:{},cfg:[{from:0,flights:INIT.slice()}],unit:"kg"};
@@ -367,8 +369,10 @@ return{payload:{id:m.id,subject:dec2047(hdr(m,"Subject")),date:new Date(+m.inter
 throw{code:"unsupported_tool",message:tool}}
 if(!window.claude){window.claude={use:async function(n){return n=="mcp"?{callTool:gmCall}:null}}}
 $("gcid").value=gId();gst(gId()?"Client ID 저장됨":"Client ID를 입력하고 저장하세요 (README 참고)");
+function gpanel(show){$("gset").style.display=show?"":"none";$("gopen").parentNode.style.display=show?"none":""}
+$("gopen").onclick=function(){gpanel(true)};gpanel(!gId());
 $("gsave").onclick=function(){var v=$("gcid").value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok")}catch(e){}GTOKEN=null;gst(v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요.")};
-$("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
+$("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress);setTimeout(function(){gpanel(false)},1500)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
 setInterval(tick,1000);tick();renderTop();
 </script></body></html>
