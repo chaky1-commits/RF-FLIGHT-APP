@@ -1,0 +1,37 @@
+RF Flight Tool - 설치형 웹앱(PWA) + Google(Gmail) 직접 연동
+
+=== 1. GitHub Pages로 올리기 ===
+1) GitHub에 새 저장소를 만들고 이 폴더의 파일 전체를 올립니다.
+   (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon-512-maskable.png)
+2) Settings > Pages > Branch: main / (root) 로 켭니다.
+3) 주소는 https://<아이디>.github.io/<저장소>/ 입니다.
+
+=== 2. Google Cloud에서 Client ID 만들기 (한 번만) ===
+1) https://console.cloud.google.com 에서 새 프로젝트를 만듭니다.
+2) API 및 서비스 > 라이브러리 > "Gmail API" 를 사용 설정합니다.
+3) API 및 서비스 > OAuth 동의 화면 (Google Auth Platform)
+   - 사용자 유형: 외부 (회사 Workspace 프로젝트면 내부 가능)
+   - 범위(Scopes)에 .../auth/gmail.readonly 추가
+   - 테스트 사용자에 본인 Gmail 주소 추가
+4) 사용자 인증 정보 > 사용자 인증 정보 만들기 > OAuth 클라이언트 ID
+   - 애플리케이션 유형: 웹 애플리케이션
+   - 승인된 JavaScript 원본: https://<아이디>.github.io   (경로 없이 도메인만)
+   - 만들면 나오는 "클라이언트 ID" 를 복사합니다.
+
+=== 3. 앱에서 연결 ===
+1) 폰에서 위 주소를 열고 홈 화면에 추가합니다.
+   - Android Chrome: 메뉴 > 앱 설치 / 홈 화면에 추가
+   - iPhone Safari: 공유 > 홈 화면에 추가
+2) 맨 아래 "Google 연동" 칸에 클라이언트 ID를 붙여넣고 [저장] > [연결 확인].
+3) Google 로그인 창에서 Gmail 읽기 권한을 허용하면 "연결됨: 내메일주소" 가 나옵니다.
+4) 이후 DEFER 조회 / CMS 조회 / Fuel order 메일 확인 버튼이 Gmail에서 바로 읽어옵니다.
+
+=== 알아둘 점 ===
+- 읽기 전용(gmail.readonly) 권한만 요청합니다. 메일을 보내거나 지우지 못합니다.
+- 로그인 토큰은 메모리에만 두고 저장하지 않습니다. 앱을 새로 열면 첫 조회 때 로그인 창이 잠깐 뜰 수 있습니다.
+- 동의 화면이 "테스트" 상태이면 약 7일마다 다시 동의해야 합니다. (게시 상태로 바꾸면 "확인되지 않은 앱" 경고만 뜨고 계속 사용 가능)
+- 회사(Workspace) 계정이면 관리자가 외부 앱 접근을 막아 둘 수 있습니다. 이 경우 로그인 창에서 차단 메시지가 나옵니다.
+- Fuel order 수량은 첨부 스캔(손글씨)이라 자동으로 읽지 못합니다. 메일 수신 여부만 확인하고,
+  앱 안에 미리 넣어 둔 날짜는 ORDER에 채워집니다. 그 외 날짜는 직접 입력하세요.
+- 입력값(시간/연료/편명)은 폰 안(localStorage)에만 저장됩니다. Claude 링크 버전과는 저장 공간이 따로입니다.
+- iPhone의 홈 화면 앱(PWA)은 Google 로그인 팝업이 막히는 경우가 있습니다. 그때는 Safari에서 열어 쓰세요.
