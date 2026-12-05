@@ -310,17 +310,23 @@ function foRec(c){var k=dk();FO[k]=FO[k]||{};if(!FO[k][c]){var sd=FOSEED[k]&&FOS
 function fst(t){$("fstat").textContent=t}
 function foCode(f){var p=f.split("/"),q=(p[1]||"").trim();return /^\d+$/.test(q)?"RF"+q:null}
 function renderFo(){var t=$("ftitle");if(!t)return;var nw=new Date(),isT=dk()==nw.getFullYear()*10000+(nw.getMonth()+1)*100+nw.getDate();
-t.textContent="Fuel order · CKTS KIX · "+(isT?"오늘":p2(day.getMonth()+1)+"-"+p2(day.getDate()));fst("메일 확인을 누르면 각 편의 ORDER 칸에 입력돼요.")}
-async function loadFo(){var btn=$("fbtn");btn.disabled=true;fst("메일 확인 중...");
-try{if(!window.claude){fst("이 화면에서는 Gmail을 쓸 수 없어요. claude.ai에서 열어 주세요.");return}
-var mcp=await claude.use("mcp");if(!mcp){fst("이 화면에서는 Gmail을 쓸 수 없어요. claude.ai에서 열어 주세요.");return}
-var tag=p2(day.getDate())+M[day.getMonth()],fl=flights(),tot=fl.filter(foCode).length,got=0,filled=0,miss=[],nm=[];
-await Promise.all(fl.map(async function(f,i){var c=foCode(f);if(!c)return;var mid=null;
-var s=pl(await mcp.callTool("Gmail","search_threads",{query:'subject:"FUEL ORDER MESSAGE" subject:"'+c+'/'+tag+'"',pageSize:5})),th=(s&&s.threads)||[];
-th.forEach(function(t){var m=t.messages&&t.messages[t.messages.length-1];if(m&&!mid&&/FUEL ORDER/i.test(m.subject||""))mid=m.id});
-if(!mid){nm.push(c);return}got++;var r=foRec(c);if(r.kg!=null){rec(i).od=r.kg;filled++}else miss.push(c)}));
-save();loadLower();
-fst("메일 "+got+"/"+tot+"건 수신 · ORDER "+filled+"건 입력"+(miss.length?" · 수량 없음: "+miss.join(", ")+" (직접 입력)":"")+(nm.length?" · 미수신: "+nm.join(", "):""))}
+t.textContent="Fuel order · FLT PLAN RAMP · "+(isT?"오늘":p2(day.getMonth()+1)+"-"+p2(day.getDate()));fst("메일 확인을 누르면 플라이트 플랜(03 KIX FLT PLAN)의 RAMP를 읽어 ORDER 칸에 입력해요.")}
+function loadPdfJs(){return new Promise(function(res,rej){if(window.pdfjsLib)return res(window.pdfjsLib);var sc=document.createElement("script");sc.src="pdf.min.js";sc.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js"}catch(e){}res(window.pdfjsLib)};sc.onerror=function(){rej({code:"pdfjs_load",message:"PDF 읽기 도구(pdf.min.js)를 불러오지 못했어요"})};document.head.appendChild(sc)})}
+function eokCode(f){var p=f.split("/"),q=(p[1]||"").trim();return /^\d+$/.test(q)?"EOK"+q:null}
+function findPdf(p,o){if(!p)return;if(p.body&&p.body.attachmentId&&(/pdf/i.test(p.mimeType||"")||/\.pdf$/i.test(p.filename||"")))o.push(p);(p.parts||[]).forEach(function(x){findPdf(x,o)})}
+async function pdfText1(bytes){var lib=await loadPdfJs(),doc=await lib.getDocument({data:bytes}).promise,pg=await doc.getPage(1),tc=await pg.getTextContent(),rows={};
+tc.items.forEach(function(it){var y=Math.round(it.transform[5]);(rows[y]=rows[y]||[]).push(it)});
+return Object.keys(rows).map(Number).sort(function(a,b){return b-a}).map(function(y){return rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(" ")}).join("\n")}
+function parseFp(t){var r=/RAMP\s*(\d+)\s*KGS/.exec(t),d=/DATE\s*(\d\d)\.(\d\d)\.(\d\d)/.exec(t),g=/REG\s*NR\s*(HL\d+)/.exec(t);return{ramp:r?+r[1]:null,date:d?d[1]+"."+d[2]+"."+d[3]:"",reg:g?g[1]:""}}
+async function loadFo(){var btn=$("fbtn");btn.disabled=true;fst("플라이트 플랜 확인 중...");
+try{var fl=flights(),yy=String(day.getFullYear()).slice(2)+"."+p2(day.getMonth()+1)+"."+p2(day.getDate()),tot=0,filled=0,none=[],regs=0;
+for(var i=0;i<fl.length;i++){var code=eokCode(fl[i]);if(!code)continue;tot++;fst("확인 중... "+code);
+var l=await gapi("messages",{q:"label:03-kix-flt-plan subject:"+code+" newer_than:4d",maxResults:5}),ids=(l.messages||[]).map(function(x){return x.id}),hit=null;
+for(var k=0;k<ids.length&&!hit;k++){var m=await gapi("messages/"+ids[k],{format:"full"}),pf=[];findPdf(m.payload,pf);
+for(var q=0;q<pf.length&&!hit;q++){var at=await gapi("messages/"+ids[k]+"/attachments/"+pf[q].body.attachmentId,{}),fp=parseFp(await pdfText1(b64bytes(at.data)));if(fp.date==yy&&fp.ramp!=null)hit=fp}}
+if(hit){rec(i).od=hit.ramp;filled++;if(hit.reg&&!rec(i).reg){rec(i).reg=hit.reg.replace(/\D/g,"");regs++}}else none.push(code)}
+save();renderTop();
+fst("플라이트 플랜 "+filled+"/"+tot+"건 · ORDER 입력"+(none.length?" · 없음: "+none.join(", "):"")+(regs?" · Reg "+regs+"건 자동 입력":""))}
 catch(e){fst(errMsg(e))}finally{btn.disabled=false}}
 $("fbtn").onclick=loadFo;
 
