@@ -342,19 +342,27 @@ $("tsm").onclick=function(){tsStep(-0.1)};$("tsp").onclick=function(){tsStep(0.1
 var GTOKEN=null,GEXP=0;
 function gst(t){$("gstat").textContent=t}
 function gId(){try{return localStorage.getItem("rf_gclient")||""}catch(e){return""}}
-function gToken(){return new Promise(function(res,rej){
-if(GTOKEN&&Date.now()<GEXP-60000)return res(GTOKEN);
+var GP=null;
+function gSaved(){try{var o=JSON.parse(sessionStorage.getItem("rf_gtok")||"null");if(o&&o.exp>Date.now()+60000)return o}catch(e){}return null}
+function gToken(){
+if(GTOKEN&&Date.now()<GEXP-60000)return Promise.resolve(GTOKEN);
+var sv=gSaved();if(sv){GTOKEN=sv.t;GEXP=sv.exp;return Promise.resolve(GTOKEN)}
+if(GP)return GP;
+GP=new Promise(function(res,rej){
 var id=gId();if(!id)return rej({code:"no_client"});
 if(!(window.google&&google.accounts&&google.accounts.oauth2))return rej({code:"gis_not_loaded"});
-var first=false;try{first=!localStorage.getItem("rf_gok")}catch(e){}
-var tc=google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/gmail.readonly",
-callback:function(r){if(r.error)return rej({code:r.error,message:r.error_description||r.error});GTOKEN=r.access_token;GEXP=Date.now()+(+r.expires_in||3600)*1000;try{localStorage.setItem("rf_gok","1")}catch(e){}res(GTOKEN)},
-error_callback:function(e){rej({code:(e&&e.type)||"oauth_error",message:e&&e.message})}});
-tc.requestAccessToken({prompt:first?"consent":""})})}
+var first=false,hint="";try{first=!localStorage.getItem("rf_gok");hint=localStorage.getItem("rf_gemail")||""}catch(e){}
+var cfg={client_id:id,scope:"https://www.googleapis.com/auth/gmail.readonly",
+callback:function(r){if(r.error)return rej({code:r.error,message:r.error_description||r.error});GTOKEN=r.access_token;GEXP=Date.now()+(+r.expires_in||3600)*1000;try{localStorage.setItem("rf_gok","1");sessionStorage.setItem("rf_gtok",JSON.stringify({t:GTOKEN,exp:GEXP}))}catch(e){}res(GTOKEN)},
+error_callback:function(e){rej({code:(e&&e.type)||"oauth_error",message:e&&e.message})}};
+if(hint)cfg.hint=hint;
+google.accounts.oauth2.initTokenClient(cfg).requestAccessToken({prompt:first?"consent":""})});
+GP.then(function(){GP=null},function(){GP=null});
+return GP}
 async function gapi(path,params){var t=await gToken();var u=new URL("https://gmail.googleapis.com/gmail/v1/users/me/"+path);
 Object.keys(params||{}).forEach(function(k){[].concat(params[k]).forEach(function(v){u.searchParams.append(k,v)})});
 var r=await fetch(u,{headers:{Authorization:"Bearer "+t}});
-if(r.status==401){GTOKEN=null;t=await gToken();r=await fetch(u,{headers:{Authorization:"Bearer "+t}})}
+if(r.status==401){GTOKEN=null;try{sessionStorage.removeItem("rf_gtok")}catch(x){}t=await gToken();r=await fetch(u,{headers:{Authorization:"Bearer "+t}})}
 if(!r.ok){var e={code:"http_"+r.status,message:"Gmail API "+r.status};try{var j=await r.json();if(j.error&&j.error.message)e.message=j.error.message}catch(x){}throw e}
 return r.json()}
 function dec2047(s){return(s||"").replace(/=\?([^?]+)\?([bBqQ])\?([^?]*)\?=/g,function(_,cs,enc,txt){try{var by;if(enc.toLowerCase()=="b")by=Uint8Array.from(atob(txt),function(c){return c.charCodeAt(0)});else{txt=txt.replace(/_/g," ").replace(/=([0-9A-Fa-f]{2})/g,function(_,h){return String.fromCharCode(parseInt(h,16))});by=Uint8Array.from(txt,function(c){return c.charCodeAt(0)})}return new TextDecoder(cs).decode(by)}catch(e){return txt}})}
@@ -377,8 +385,8 @@ if(!window.claude){window.claude={use:async function(n){return n=="mcp"?{callToo
 $("gcid").value=gId();gst(gId()?"Client ID 저장됨":"Client ID를 입력하고 저장하세요 (README 참고)");
 function gpanel(show){$("gset").style.display=show?"":"none";$("gopen").parentNode.style.display=show?"none":""}
 $("gopen").onclick=function(){gpanel(true)};gpanel(!gId());
-$("gsave").onclick=function(){var v=$("gcid").value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok")}catch(e){}GTOKEN=null;gst(v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요.")};
-$("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress);setTimeout(function(){gpanel(false)},1500)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
+$("gsave").onclick=function(){var v=$("gcid").value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok");sessionStorage.removeItem("rf_gtok")}catch(e){}GTOKEN=null;gst(v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요.")};
+$("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress);try{localStorage.setItem("rf_gemail",p.emailAddress)}catch(x){}setTimeout(function(){gpanel(false)},1500)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
 setInterval(tick,1000);tick();renderTop();
 </script></body></html>
