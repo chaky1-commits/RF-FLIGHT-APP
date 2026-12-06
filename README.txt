@@ -39,3 +39,12 @@ RF Flight Tool - 설치형 웹앱(PWA) + Google(Gmail) 직접 연동
   - pdf.min.js / pdf.worker.min.js 는 PDF 읽기 도구(pdf.js)이므로 함께 올려야 합니다.
 - 입력값(시간/연료/편명)은 폰 안(localStorage)에만 저장됩니다. Claude 링크 버전과는 저장 공간이 따로입니다.
 - iPhone의 홈 화면 앱(PWA)은 Google 로그인 팝업이 막히는 경우가 있습니다. 그때는 Safari에서 열어 쓰세요.
+
+=== MEL 보기 (DEFER / CMS) ===
+- mel-data.json 은 MEL_03SEP2025_TMP REV.01 PDF에서 MEL ENTRIES(경고별 표)와 MEL ITEMS(A/B/C/D...)를 뽑아 만든 파일입니다. 반드시 함께 올리세요.
+- DEFER의 MEL-F / MEL-C 항목, CMS의 모든 항목에 [MEL 확인] 버튼이 있습니다.
+  - 눌러서 경고 이름으로 MEL ENTRIES를 찾아 AIRCRAFT STATUS / CONDITION OF DISPATCH 표를 보여줍니다.
+  - 표 안의 초록색 "Item 21-63-02" 를 누르면 MEL ITEMS의 21-63-02A, B, C, D... 를 모두 보여줍니다.
+  - DEFER의 NO가 "MEL 21-63-02C" 같은 번호면 해당 항목(C)을 강조해서 바로 보여줍니다.
+- 선택한 편의 Reg에 해당(Applicable to)하는 항목만 보여줍니다. Reg가 비어 있으면 전체를 보여줍니다.
+- MEL 개정(REV)이 바뀌면 새 PDF로 mel-data.json 을 다시 만들어야 합니다. 참고용이며 출발 판단은 공식 MEL 원문으로 확인하세요.
