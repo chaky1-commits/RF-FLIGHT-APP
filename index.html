@@ -240,7 +240,7 @@ var r=sec==3?{issue:c[0],fml:"",mal:c[1],cat:c[2],no:c[3],m:c[4],due:c[5]}:{issu
 r.sec=sec;r.reg=reg;rows.push(r)});return rows}
 /* ===== MEL (PDF에서 만든 mel-data.json) ===== */
 var MEL=null,MELP=null;
-function titleRx(t){var u=t.toUpperCase().replace(/(\w)((?:\([A-Z0-9]\))+)/g,function(m,a,b){return "\u0001"+a+b.replace(/[()]/g,"")+"\u0002"});
+function titleRx(t){var u=t.replace(/[\ue000-\uf8ff]/g,"").trim().toUpperCase().replace(/(\w)((?:\([A-Z0-9]\))+)/g,function(m,a,b){return "\u0001"+a+b.replace(/[()]/g,"")+"\u0002"});
 var esc=u.replace(/[.*+?^${}()|\\\/\-]/g,"\\$&").replace(/\u0001/g,"[").replace(/\u0002/g,"]").replace(/\s+/g,"\\s+");
 return new RegExp("(^|[^A-Z0-9])"+esc+"($|[^A-Z0-9])")}
 function melLoad(){if(MEL)return Promise.resolve(MEL);if(MELP)return MELP;
