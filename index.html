@@ -138,6 +138,10 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 .oph2{font-weight:800;text-decoration:underline;margin:10px 0 4px;font-size:12px}.opl{white-space:pre-wrap;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
 .dashrow{margin-top:14px;text-align:center}#dashbtn{background:var(--card);color:var(--tx);border:1.5px solid var(--ac);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:700}
 .dash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;background:var(--bg);overflow:auto}.dashbar{position:sticky;top:0;z-index:70;padding:8px 12px;background:var(--bg);text-align:right}.dashbar button{background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.mi.ops{border-top:2px solid var(--tx);margin-top:10px;padding-top:8px}
+.melnote{font-size:9px;color:var(--mut);text-align:center;margin-top:10px}
+.offn{display:flex;gap:16px;align-items:center;margin-top:12px;white-space:nowrap}.offn input{width:42px;padding:2px 3px;font-size:11px;font-weight:700;display:inline-block;border-style:dashed;border-radius:6px;text-align:center;color:var(--tx);margin:0 1px}
+.chip{font-size:clamp(8px,2.5vw,10.5px);font-weight:600;padding:7px 1px;overflow:hidden;white-space:nowrap;letter-spacing:-.2px}
 </style></head><body>
 <div class="top"><div class="dcol" id="dcol"><span class="dt" id="dt"></span><span class="dow" id="dow"></span></div>
 <div class="hr"></div><div class="crow2"><div class="clock" id="clk">--:--:--</div><button id="zbtn">UTC</button></div></div>
@@ -147,14 +151,15 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 
 <div class="card">
 <div class="row"><div><label class="ol lt">Ramp in</label><input id="t1" placeholder="00:00" inputmode="numeric" maxlength="5"></div>
-<div><label class="ol lt">TR +<input id="o1" inputmode="numeric">m</label><input id="t2" class="grn ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div>
-<div><label class="ol lt">PR/PO +<input id="o2" inputmode="numeric">m</label><input id="t3" class="ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div></div></div>
+<div><label class="ol lt">TR</label><input id="t2" class="grn ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div>
+<div><label class="ol lt">PR/PO</label><input id="t3" class="ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div></div></div>
 <div class="card"><h3 class="fh">Fuel QTY <span class="unit" id="unit">KG</span></h3>
 <div class="row f4"><div><label>ORDER</label><input id="od" inputmode="decimal" placeholder="0"></div>
 <div><label>REMAIN</label><input id="rm" inputmode="decimal" placeholder="0"></div>
 <div><label>SERVICE</label><input id="sv" class="grn ro" readonly tabindex="-1" placeholder="0"></div>
 <div><label>TOTAL</label><input id="tt" inputmode="decimal" placeholder="0"></div></div></div>
 </div>
+<div class="dstat offn"><span>TR +<input id="o1" inputmode="numeric">m</span><span>PR/PO +<input id="o2" inputmode="numeric">m</span></div>
 <div class="df"><div class="dh"><b id="dtitle">DEFER 현황</b><button id="dbtn">DEFER 조회</button></div><div class="dstat" id="dstat"></div><div id="dbody"></div></div>
 <div class="df"><div class="dh"><b id="ctitle">CMS Warning</b><button id="cbtn">CMS 조회</button></div><div class="dstat" id="cstat"></div><div id="cbody"></div></div>
 <div class="df"><div class="dh"><b id="ftitle">Fuel order · CKTS KIX</b><button id="fbtn">메일 확인</button></div><div class="dstat" id="fstat"></div><div id="fbody"></div></div>
@@ -163,8 +168,7 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 <div class="grow"><input id="gcid" placeholder="Client ID  (....apps.googleusercontent.com)" autocomplete="off" spellcheck="false"><button id="gsave">저장</button><button id="gtest">연결 확인</button></div>
 <div class="gstat" id="gstat"></div></div>
 <div class="gopenrow"><button id="gopen">⚙ Google 연동 설정</button></div>
-<div class="dashrow"><button id="dashbtn">MEL 대시보드 열기 (ECAM · MEL 검색)</button></div>
-<div class="dash" id="dash" style="display:none"><div class="dashbar"><button id="dashx">✕ 닫기</button></div><div id="dashbody"></div></div>
+<div class="melnote" id="melnote">MEL_31JUL2026 · 31 JUL 26 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)</div>
 <div class="schb"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div>
 <div class="tsbox"><button id="tsm">A−</button><span id="tsl">125%</span><button id="tsp">A+</button></div>
 <script>
@@ -245,11 +249,11 @@ var r=sec==3?{issue:c[0],fml:"",mal:c[1],cat:c[2],no:c[3],m:c[4],due:c[5]}:{issu
 r.sec=sec;r.reg=reg;rows.push(r)});return rows}
 /* ===== MEL (PDF에서 만든 mel-data.json) ===== */
 var MEL=null,MELP=null;
-function titleRx(t){var u=t.replace(/[\ue000-\uf8ff]/g,"").trim().toUpperCase().replace(/(\w)((?:\([A-Z0-9]\))+)/g,function(m,a,b){return "\u0001"+a+b.replace(/[()]/g,"")+"\u0002"});
-var esc=u.replace(/[.*+?^${}()|\\\/\-]/g,"\\$&").replace(/\u0001/g,"[").replace(/\u0002/g,"]").replace(/\s+/g,"\\s*");
+function titleRx(t){var alts=[],X=function(x){return x.replace(/[.*+?^${}()|\\\/\-\[\]]/g,"\\$&")},u=t.replace(/[\ue000-\uf8ff]/g,"").trim().toUpperCase().replace(/((?:\d+(?:\+\d+)*)|[A-Z])((?:\([^()]+\))+)/g,function(m,a,b){alts.push([a].concat(b.slice(1,-1).split(")(")));return "\u0001"+(alts.length-1)+"\u0002"});
+var esc=X(u).replace(/\s+/g,"\\s*").replace(/\u0001(\d+)\u0002/g,function(m,i){return "(?:"+alts[i].map(X).join("|")+")"});
 return new RegExp("(^|[^A-Z0-9])"+esc+"($|[^A-Z0-9])")}
 function melLoad(){if(MEL)return Promise.resolve(MEL);if(MELP)return MELP;
-MELP=fetch("mel-data.json").then(function(r){if(!r.ok)throw{code:"mel_load",message:"mel-data.json 파일이 없어요 (저장소에 함께 올렸는지 확인)"};return r.json()}).then(function(d){d.entries.forEach(function(e){try{e.rx=titleRx(e.t)}catch(x){e.rx=null}});MEL=d;return d}).catch(function(e){MELP=null;throw e});return MELP}
+MELP=fetch("mel-data.json").then(function(r){if(!r.ok)throw{code:"mel_load",message:"mel-data.json 파일이 없어요 (저장소에 함께 올렸는지 확인)"};return r.json()}).then(function(d){var mn=$("melnote");if(mn)mn.textContent=d.meta.src+" · "+d.meta.date+" 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)";d.entries.forEach(function(e){try{e.rx=titleRx(e.t)}catch(x){e.rx=null}});MEL=d;return d}).catch(function(e){MELP=null;throw e});return MELP}
 function apOK(ap,reg){return !reg||!ap||!ap.length||ap.indexOf("ALL")>=0||ap.indexOf("HL"+reg)>=0}
 function findEntries(text,reg){var T=(text||"").toUpperCase().replace(/["“”‘’']/g," "),all=MEL.entries.filter(function(e){return e.rx&&e.rx.test(T)});var ok=all.filter(function(e){return apOK(e.ap,reg)}),mx=0;ok.forEach(function(e){mx=Math.max(mx,e.t.length)});return{list:ok.filter(function(e){return e.t.length===mx}),any:all.length>0}}
 function melBlocks(ref,reg){var base=ref.replace(/[A-Z]$/,""),I=MEL.items,bl=I[base]||[];
@@ -263,10 +267,10 @@ L.forEach(function(l){var t=l.trim();
 if(/^[A-Z][A-Z0-9 \/,&()\-.:']{5,}$/.test(t)&&t.length>5){fl();out.push(dv("oph2",t))}
 else if(!t){if(buf.length&&buf[buf.length-1]!=="")buf.push("")}
 else{var ind=Math.min(6,Math.round((l.length-l.replace(/^ +/,"").length-mi)/4))*2;buf.push(" ".repeat(ind)+t)}});fl();return out}
-function opsNode(code,reg){var box=dv("mi"),bl=((MEL.ops||{})[code]||[]).map(function(b){return{b:b,a:(b.ap||"").split(/,\s*/)}}),ok=bl.filter(function(o){return apOK(o.a,reg)});
+function opsNode(code,reg){var box=dv("mi ops"),bl=((MEL.ops||{})[code]||[]).map(function(b){return{b:b,a:(b.ap||"").split(/,\s*/)}}),ok=bl.filter(function(o){return apOK(o.a,reg)});
 if(!ok.length){box.appendChild(dv("none",bl.length?"이 기번(HL"+reg+")에 해당하는 "+code+" Operational Procedure가 없어요":"MEL OPERATIONAL PROCEDURES에서 "+code+"를 찾지 못했어요 (개정 차이로 번호가 없을 수 있음)"));return box}
 ok.forEach(function(o){var b=o.b;box.appendChild(dv("mih","OPERATIONAL PROCEDURE · "+code));box.appendChild(dv("mih",b.t||""));box.appendChild(dv("mia","Applicable to: "+(b.ap||"-")));opsBody(b.x).forEach(function(n){box.appendChild(n)})});
-if(MEL.meta&&MEL.meta.ops)box.appendChild(dv("mfoot","MEL OPERATIONAL PROCEDURES · "+MEL.meta.ops+" 기준"));return box}
+return box}
 function linkText(txt,reg,pane){var f=document.createDocumentFragment();
 txt.split(/(OpsProc\s+\d\d[-–]\d\d[-–]\d\d[A-Z](?:\([A-Z]\))?)/).forEach(function(part){var m=/^OpsProc\s+(\d\d[-–]\d\d[-–]\d\d[A-Z])/.exec(part);
 if(m){var a=document.createElement("a");a.className="mlink";a.textContent=part;a.onclick=function(){var ref=m[1].replace(/–/g,"-");if(pane.getAttribute("data-ref")==ref){pane.textContent="";pane.removeAttribute("data-ref")}else{pane.textContent="";pane.setAttribute("data-ref",ref);pane.appendChild(opsNode(ref,reg))}};f.appendChild(a)}
@@ -295,7 +299,7 @@ melLoad().then(function(d){panel.textContent="";var reg=(rec().reg||"").replace(
 if(!reg)panel.appendChild(dv("mwarn","Reg를 입력하면 해당 기번 항목만 보여줘요"));
 if(mode=="defer"){var m=/(\d\d[-–]\d\d[-–]\d\d(?:[-–]\d\d)?[A-Z]?)/.exec(no||"");if(m)panel.appendChild(melItemNode(m[1].replace(/–/g,"-"),reg,true));else panel.appendChild(dv("none","MEL 번호(NO)가 없어서 표시할 항목이 없어요"))}
 else{var es=findEntries(text,reg);if(es.list.length)es.list.forEach(function(e){panel.appendChild(melEntryNode(e,reg))});else panel.appendChild(dv("none",es.any?"MEL Entries에는 있지만 이 기번(HL"+reg+")에는 해당하지 않아요":"MEL 문서에서 일치하는 항목을 찾지 못했어요"))}
-panel.appendChild(dv("mfoot",d.meta.src+" · "+d.meta.date+" 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)"))}).catch(function(e){panel.textContent=errMsg(e)})}}
+}).catch(function(e){panel.textContent=errMsg(e)})}}
 var OPEN=[false,false,false,false];
 function renderDefer(){var b=$("dbody");b.innerHTML="";var reg=rec().reg||"",dg=reg.replace(/\D/g,"");
 $("dtitle").textContent="DEFER 현황"+(reg?" · "+reg:"");
@@ -465,11 +469,6 @@ function gpanel(show){$("gset").style.display=show?"":"none";$("gopen").parentNo
 $("gopen").onclick=function(){gpanel(true)};gpanel(!gId());
 $("gsave").onclick=function(){var v=$("gcid").value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok");sessionStorage.removeItem("rf_gtok")}catch(e){}GTOKEN=null;gst(v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요.")};
 $("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress);try{localStorage.setItem("rf_gemail",p.emailAddress)}catch(x){}setTimeout(function(){gpanel(false)},1500)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
-var DASH=null;
-function loadScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=function(){rej({code:"script",message:src+" 를 불러오지 못했어요"})};document.head.appendChild(sc)})}
-$("dashbtn").onclick=function(){$("dash").style.display="block";document.body.style.overflow="hidden";var reg=(rec().reg||"").replace(/\D/g,"");
-(window.EcamMel?Promise.resolve():loadScript("ecam-mel.js")).then(function(){if(!DASH)DASH=EcamMel.mount($("dashbody"),{dataUrl:"mel-data.json",tail:reg,storageKey:"rf_emel_reg"});else DASH.setTail(reg)}).catch(function(e){$("dashbody").textContent=errMsg(e)})};
-$("dashx").onclick=function(){$("dash").style.display="none";document.body.style.overflow=""};
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
 setInterval(tick,1000);tick();renderTop();
 </script></body></html>
