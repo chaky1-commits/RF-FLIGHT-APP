@@ -41,10 +41,11 @@ RF Flight Tool - 설치형 웹앱(PWA) + Google(Gmail) 직접 연동
 - iPhone의 홈 화면 앱(PWA)은 Google 로그인 팝업이 막히는 경우가 있습니다. 그때는 Safari에서 열어 쓰세요.
 
 === MEL 보기 (DEFER / CMS) ===
-- mel-data.json 은 MEL_03SEP2025_TMP REV.01 PDF에서 MEL ENTRIES(경고별 표)와 MEL ITEMS(A/B/C/D...)를 뽑아 만든 파일입니다. 반드시 함께 올리세요.
-- DEFER의 MEL-F / MEL-C 항목, CMS의 모든 항목에 [MEL 확인] 버튼이 있습니다.
-  - 눌러서 경고 이름으로 MEL ENTRIES를 찾아 AIRCRAFT STATUS / CONDITION OF DISPATCH 표를 보여줍니다.
-  - 표 안의 초록색 "Item 21-63-02" 를 누르면 MEL ITEMS의 21-63-02A, B, C, D... 를 모두 보여줍니다.
-  - DEFER의 NO가 "MEL 21-63-02C" 같은 번호면 해당 항목(C)을 강조해서 바로 보여줍니다.
-- 선택한 편의 Reg에 해당(Applicable to)하는 항목만 보여줍니다. Reg가 비어 있으면 전체를 보여줍니다.
-- MEL 개정(REV)이 바뀌면 새 PDF로 mel-data.json 을 다시 만들어야 합니다. 참고용이며 출발 판단은 공식 MEL 원문으로 확인하세요.
+- mel-data.json : MEL_31JUL2026 (31 JUL 26) 개정판 데이터입니다. MEL ENTRIES, MEL ITEMS, MEL OPERATIONAL PROCEDURES가 들어 있습니다. 반드시 함께 올리세요.
+- ecam-mel.js  : 하단 [MEL 대시보드 열기]를 눌렀을 때 쓰는 ECAM · MEL 검색 화면입니다. 같은 mel-data.json 과 선택한 편의 Reg를 사용합니다.
+- DEFER의 MEL-F / MEL-C 항목: [MEL 확인] -> NO에 적힌 MEL 번호(예: 21-63-02C)와 같은 항목 하나만 표시합니다.
+- CMS의 모든 항목: [MEL 확인] -> 경고 이름으로 MEL ENTRIES 표를 찾고, 표의 초록색 Item 번호를 누르면 A, B, C... 가 나옵니다.
+- MEL ITEMS 본문의 초록색 "OpsProc 21-63-02A" 를 누르면 MEL OPERATIONAL PROCEDURES 내용이 그 아래에 표시됩니다.
+- 선택한 편의 Reg에 해당(Applicable to)하는 항목만 보여줍니다.
+- MEL 개정이 바뀌면 mel-data.json 만 새 파일로 바꿔 올리면 됩니다. 참고용이며 출발 판단은 공식 MEL 원문으로 확인하세요.
+- (참고) 올려주신 sw.js 는 별도 대시보드 앱용이라 쓰지 않았습니다. 이 앱의 sw.js 를 그대로 사용하세요.
