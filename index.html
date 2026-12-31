@@ -2,22 +2,16 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#1659ab">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="RF Tool">
+<meta name="apple-mobile-web-app-title" content="Transit">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<title>RF Flight Tool</title>
-<style>
-:root{--bg:#f4f4f6;--card:#fff;--tx:#111;--mut:#444;--ac:#1faa3a;--bd:#8a8a8a;--red:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1b1b1b;--tx:#fff;--mut:#cfcfcf;--ac:#4cd964;--bd:#777;--red:#ff6b6b}}
-:root[data-theme="dark"]{--bg:#000;--card:#1b1b1b;--tx:#fff;--mut:#cfcfcf;--ac:#4cd964;--bd:#777;--red:#ff6b6b}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
-body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:-apple-system,"Noto Sans KR",Roboto,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;max-width:520px;padding:10px 16px 28px;min-height:100vh;overflow-x:hidden;touch-action:pan-y}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+<title>Transit</title>
+<style>.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 .tabs{display:flex;justify-content:space-around}
 .tabs button{background:none;border:0;color:var(--mut);font-size:15px;padding:6px 12px;white-space:nowrap}
 .tabs button.on{color:var(--tx);font-weight:700}
@@ -142,35 +136,130 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Pretendar
 .melnote{font-size:9px;color:var(--mut);text-align:center;margin-top:10px}
 .offn{display:flex;gap:16px;align-items:center;margin-top:12px;white-space:nowrap}.offn input{width:42px;padding:2px 3px;font-size:11px;font-weight:700;display:inline-block;border-style:dashed;border-radius:6px;text-align:center;color:var(--tx);margin:0 1px}
 .chip{font-size:clamp(8px,2.5vw,10.5px);font-weight:600;padding:7px 1px;overflow:hidden;white-space:nowrap;letter-spacing:-.2px}
-</style></head><body>
-<div class="top"><div class="dcol" id="dcol"><span class="dt" id="dt"></span><span class="dow" id="dow"></span></div>
-<div class="hr"></div><div class="crow2"><div class="clock" id="clk">--:--:--</div><button id="zbtn">UTC</button></div></div>
-<div class="row" id="addrow"><input id="newfl" placeholder="예: RF302/301" maxlength="14"><button id="addok">추가</button></div>
-<div id="fl"></div>
-<div class="grp" id="grp">
 
-<div class="card">
-<div class="row"><div><label class="ol lt">Ramp in</label><input id="t1" placeholder="00:00" inputmode="numeric" maxlength="5"></div>
-<div><label class="ol lt">TR</label><input id="t2" class="grn ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div>
-<div><label class="ol lt">PR/PO</label><input id="t3" class="ro" readonly tabindex="-1" placeholder="00:00" maxlength="5"></div></div></div>
-<div class="card"><h3 class="fh">Fuel QTY <span class="unit" id="unit">KG</span></h3>
-<div class="row f4"><div><label>ORDER</label><input id="od" inputmode="decimal" placeholder="0"></div>
-<div><label>REMAIN</label><input id="rm" inputmode="decimal" placeholder="0"></div>
-<div><label>SERVICE</label><input id="sv" class="grn ro" readonly tabindex="-1" placeholder="0"></div>
-<div><label>TOTAL</label><input id="tt" inputmode="decimal" placeholder="0"></div></div></div>
-</div>
-<div class="dstat offn"><span>TR +<input id="o1" inputmode="numeric">m</span><span>PR/PO +<input id="o2" inputmode="numeric">m</span></div>
-<div class="df"><div class="dh"><b id="dtitle">DEFER 현황</b><button id="dbtn">DEFER 조회</button></div><div class="dstat" id="dstat"></div><div id="dbody"></div></div>
-<div class="df"><div class="dh"><b id="ctitle">CMS Warning</b><button id="cbtn">CMS 조회</button></div><div class="dstat" id="cstat"></div><div id="cbody"></div></div>
-<div class="df"><div class="dh"><b id="ftitle">Fuel order · CKTS KIX</b><button id="fbtn">메일 확인</button></div><div class="dstat" id="fstat"></div><div id="fbody"></div></div>
-<div class="hint" id="hint"></div>
+:root{--bg:#eaf2fb;--card:#fff;--tx:#0b2150;--mut:#5f7092;--ac:#1c9a44;--bd:#cfdcef;--red:#d33;--navy:#0b1f4a;--sh:0 6px 18px rgba(20,60,120,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1730;--card:#13264a;--tx:#eaf1ff;--mut:#9fb2d6;--ac:#4cd980;--bd:#27406f;--red:#ff6b6b;--navy:#06122c;--sh:0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{overflow-x:hidden}
+body{margin:0;background:linear-gradient(180deg,#b9d7f2 0,#e6f0fb 240px,var(--bg) 100%);color:var(--tx);font-family:"Noto Sans KR","Malgun Gothic",-apple-system,Roboto,Arial,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;min-height:100vh;padding:0 0 120px;touch-action:pan-y}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#0e2a55 0,#0b1d3d 240px,var(--bg) 100%)}}
+#app{max-width:520px;margin:0 auto}
+svg{width:1em;height:1em;vertical-align:-.12em;flex:none}
+.ic{display:inline-flex;font-size:26px}
+/* header */
+.hd{position:relative;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 22px;color:#fff;overflow:hidden;background:radial-gradient(60% 80% at 80% 10%,rgba(255,255,255,.35),transparent 60%),radial-gradient(40% 50% at 15% 95%,rgba(255,255,255,.45),transparent 70%),linear-gradient(180deg,#1659ab 0,#3f8ad6 60%,#8fc1ee 100%);touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+.hdw{position:absolute;right:-30px;top:30px;width:230px;opacity:.35;pointer-events:none}.hdw svg{width:100%;height:auto;display:block}
+.brand{font-size:24px;font-weight:900;font-style:italic;letter-spacing:-.5px;position:relative}.brand i{color:#ff9a1f;font-style:normal}
+.vs{width:1.5px;align-self:stretch;background:rgba(255,255,255,.55);margin:2px 0;position:relative}
+.dcw{position:relative;flex:1;min-width:0}.dl{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:800;white-space:nowrap;text-shadow:0 1px 3px rgba(0,30,80,.45)}
+.clk{font-size:clamp(34px,11vw,52px);font-weight:900;line-height:1.05;letter-spacing:-1px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 6px rgba(0,30,80,.4)}
+.zchip{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(8,28,70,.55);color:#fff;border:0;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:800;backdrop-filter:blur(4px)}
+/* pages */
+main{padding:0 12px}.page{display:none}.page.on{display:block}
+.pt{margin:16px 4px 8px;font-size:15px;font-weight:900;letter-spacing:.5px;color:var(--tx)}
+.c2{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:12px 14px;margin-top:12px}
+.hd+main .c2:first-child,.page>.c2:first-child{margin-top:-6px}
+.lab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--tx);white-space:nowrap}.lab .ic{font-size:22px}
+.vsep{width:1px;align-self:stretch;background:var(--bd);margin:0 6px}
+/* flight */
+.flrow{display:flex;align-items:center;gap:8px}.flrow .lab{flex-direction:column;gap:2px;font-size:11px;min-width:54px}.flrow .lab .ic{font-size:30px}
+.arr,.rb{border:0;background:var(--bg);color:var(--tx);width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none;padding:0}
+.rb{border:1.5px solid var(--bd);background:var(--card);width:36px;height:36px}.rb.warn{background:var(--red);color:#fff;border-color:var(--red)}
+.pm{display:flex;flex-direction:column;gap:6px}
+.flsc{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px}.flsc::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;scroll-snap-align:center;background:var(--bg);color:var(--tx);border:2px solid transparent;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:900;line-height:1.15;text-align:center}.fchip.on{border-color:var(--ac);background:var(--card);box-shadow:0 0 0 1px var(--ac)}
+.addrow{display:none;gap:8px;margin-top:10px}.addrow input{flex:1;min-width:0;font-size:14px;text-transform:uppercase;border:1.5px solid var(--bd);border-radius:10px;padding:8px;background:transparent;color:var(--tx);font-weight:700}.addrow button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:800}
+.hint{font-size:11px;color:var(--red);font-weight:700;margin-top:6px}.hint:empty{display:none}
+/* aircraft */
+.acrow{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.acs{flex:1;display:flex;min-width:0}.act{flex:1;min-width:0;text-align:center;border-left:1px solid var(--bd);padding:4px 2px 0;position:relative}.act:first-child{border-left:0}
+.acin{width:100%;border:0!important;background:transparent!important;text-align:center;font-size:clamp(20px,6vw,28px);font-weight:900;color:var(--tx);padding:2px 0 6px;border-radius:0;outline:none;box-shadow:none!important}
+.act.on .acin{color:var(--ac)}.act.on::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;border-radius:3px;background:var(--ac)}
+/* turnaround */
+.ch{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;margin-bottom:8px}.ch .ic{font-size:30px}
+.tr3{display:flex;align-items:stretch}.tcol{flex:1;min-width:0;text-align:center;padding:8px 4px;border-left:1px solid var(--bd);border-radius:16px}.tcol:first-child{border-left:0}
+.tcol label{display:block;font-size:13px;font-weight:900;color:var(--mut);margin-bottom:2px}
+.tcol input{width:100%;border:0!important;background:transparent!important;text-align:center;font-size:clamp(26px,8.6vw,40px);font-weight:900;color:var(--tx);padding:0;box-shadow:none!important;outline:none;font-variant-numeric:tabular-nums}
+.tcol.hl{background:rgba(31,157,70,.12);border-left-color:transparent}.tcol.hl label,.tcol.hl input{color:var(--ac)}
+.bar{height:6px;border-radius:4px;background:rgba(0,0,0,.08);margin:6px 10px 2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:4px;transition:width .6s}
+/* fuel */
+.fqh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fqh b{font-size:20px;font-weight:900}.fqh .ic{font-size:30px}
+.kgchip{border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:16px;padding:4px 14px;font-size:14px;font-weight:900}
+.f4g{display:flex}.f4g>div{flex:1;min-width:0;text-align:center;border-left:1px solid var(--bd);padding:2px 2px}.f4g>div:first-child{border-left:0}
+.f4g label{display:block;font-size:12px;font-weight:900;color:var(--mut)}
+.f4g input{width:100%;border:0!important;background:transparent!important;text-align:center;font-size:clamp(18px,5.6vw,26px);font-weight:900;color:var(--tx);padding:2px 0;box-shadow:none!important;outline:none;font-variant-numeric:tabular-nums}
+.f4g input.sv{color:var(--ac)}
+/* bar */
+.navybar{margin-top:12px;background:var(--navy);color:#fff;border-radius:22px;padding:14px 12px;display:flex;align-items:center;justify-content:space-around;gap:6px;box-shadow:var(--sh)}
+.nb{display:flex;align-items:center;gap:6px;font-size:clamp(14px,4.4vw,19px);font-weight:800;white-space:nowrap}.nb .ic{font-size:26px}.nb input{width:54px;background:transparent;border:0;border-bottom:2px dashed rgba(124,255,160,.7);color:#7cff9d;font-size:clamp(24px,7.6vw,34px);font-weight:900;text-align:center;padding:0;outline:none;border-radius:0;box-shadow:none}
+.vs2{width:1px;align-self:stretch;background:rgba(255,255,255,.35)}
+.subrow{margin:10px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.subrow b{font-size:13px;font-weight:900}
+.pbtn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:800;white-space:nowrap}.pbtn:disabled{opacity:1;pointer-events:none}
+/* main cards */
+.mcard{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:14px 16px;margin-top:12px}
+.mh{display:flex;align-items:center;gap:10px}.mh .ic{font-size:26px;color:var(--ac)}.mh b{font-size:18px;font-weight:900;flex:1}.mh .go{font-size:12px;color:var(--mut);font-weight:800}
+.md{margin:6px 0 8px;font-size:12px;color:var(--mut);line-height:1.5;font-weight:600}.mv{font-size:14px;font-weight:800;line-height:1.6;overflow-wrap:anywhere}.mv small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.mrow2{margin-top:8px;display:flex;gap:8px}.mrow2 button{background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:12px;padding:6px 14px;font-size:12px;font-weight:800}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:0;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -4px 16px rgba(20,60,120,.12)}
+#nav button{flex:1;max-width:120px;background:none;border:0;color:var(--mut);font-size:12px;font-weight:800;padding:6px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}#nav button .ic{font-size:22px}#nav button.on{color:var(--ac);background:rgba(31,157,70,.10)}
+.tsbox{bottom:72px}
+/* Defer/CMS pages */
+.df{margin-top:12px}.df .dh{background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--sh)}.df .dh b{font-size:17px}
+.page .dstat{font-size:11px;color:var(--mut);margin:8px 4px 0}
+.gset{margin-top:14px}.gopenrow{margin-top:14px}.melnote{margin-top:12px}
+.schb{margin-top:14px}
+.noswipe{touch-action:pan-x pan-y}
+</style></head><body>
+<div id="app">
+<header class="hd" id="hd"><div class="hdw"><svg viewBox="0 0 240 120"><path fill="#fff" d="M0 60 L170 6 Q196 0 222 12 L240 22 L188 40 L120 66 L64 86 Z"/></svg></div>
+<div class="brand">Aero<i>.</i>K</div><div class="vs"></div>
+<div class="dcw"><div class="dl"><span id="dt"></span><span id="dow"></span></div><div class="clk" id="clk">--:--:--</div></div>
+<button class="zchip" id="zbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="ztxt">UTC</span></button></header>
+<main>
+<section class="page on" id="p-main"><h2 class="pt">MAIN</h2>
+<div class="mcard" data-go="transit"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><b>Transit</b><span class="go">열기 ›</span></div>
+<p class="md">편명과 기번을 고르고 Ramp in 시각을 넣으면 TR, PR/PO 시각을 계산합니다. 연료(ORDER·REMAIN·SERVICE·TOTAL)와 플라이트 플랜 RAMP 입력도 여기서 합니다.</p>
+<div class="mv"><span id="mm-flt">-</span> · <span id="mm-reg">-</span><small id="mm-tr"></small><small id="mm-fuel"></small></div></div>
+<div class="mcard" data-go="defer"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg></span><b>Defer Status</b><span class="go">열기 ›</span></div>
+<p class="md">Gmail의 [보고] DEFER 현황 메일에서 선택한 기번의 MEL-F · MEL-C · CDL · NEF/MCM 항목을 보여주고, MEL 항목은 MEL 문서(Items·Operational Procedure)로 연결합니다.</p>
+<div class="mv" id="mm-df">-</div><div class="mrow2"><button id="mm-dbtn">DEFER 조회</button></div></div>
+<div class="mcard" data-go="cms"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z M12 10v5M12 18v.5"/></svg></span><b>CMS Warning</b><span class="go">열기 ›</span></div>
+<p class="md">Airbus Skywise CMS WARNING 메일에서 선택한 기번의 최근 30일 경고(HIGH·MEDIUM·LOW)를 보여주고, 경고 이름으로 MEL Entries를 찾아 연결합니다.</p>
+<div class="mv" id="mm-cm">-</div><div class="mrow2"><button id="mm-cbtn">CMS 조회</button></div></div>
 <div class="gset" id="gset"><b>Google 연동 (Gmail 읽기 전용)</b>
 <div class="grow"><input id="gcid" placeholder="Client ID  (....apps.googleusercontent.com)" autocomplete="off" spellcheck="false"><button id="gsave">저장</button><button id="gtest">연결 확인</button></div>
 <div class="gstat" id="gstat"></div></div>
 <div class="gopenrow"><button id="gopen">⚙ Google 연동 설정</button></div>
-<div class="melnote" id="melnote">MEL_31JUL2026 · 31 JUL 26 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)</div>
-<div class="schb"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div>
-<div class="tsbox"><button id="tsm">A−</button><span id="tsl">125%</span><button id="tsp">A+</button></div>
+<div class="melnote" id="melnote">MEL_31JUL2026 · 31 JUL 26 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)</div></section>
+
+<section class="page" id="p-transit">
+<div class="c2"><div class="flrow"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>FLIGHT</span></div><div class="vsep"></div>
+<button class="arr" id="flprev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="flsc noswipe" id="flchips"></div><button class="arr" id="flnext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="pm"><button class="rb" id="addbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="rb" id="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
+<div class="addrow" id="addrow"><input id="newfl" placeholder="편명 (예: RF302/301)" maxlength="14"><button id="addok">추가</button></div><div class="hint" id="hint"></div></div>
+<div class="c2 acrow"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>AIRCRAFT</span></div><div class="vsep"></div><div class="acs" id="ac-t"></div></div>
+<div class="c2"><div class="ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg></span><span>TURNAROUND</span></div>
+<div class="tr3"><div class="tcol"><label>RAMP IN</label><input id="t1" placeholder="00:00" inputmode="numeric" maxlength="5"></div>
+<div class="tcol hl"><label>TR</label><input id="t2" readonly tabindex="-1" placeholder="00:00"><div class="bar"><i id="trfill"></i></div></div>
+<div class="tcol"><label>PR/PO</label><input id="t3" readonly tabindex="-1" placeholder="00:00"></div></div></div>
+<div class="c2"><div class="fqh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.5 8h5M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><b>FUEL QTY</b><button class="kgchip" id="unit">KG</button></div>
+<div class="f4g"><div><label>ORDER</label><input id="od" inputmode="decimal" placeholder="0"></div><div><label>REMAIN</label><input id="rm" inputmode="decimal" placeholder="0"></div>
+<div><label>SERVICE</label><input id="sv" class="sv" readonly tabindex="-1" placeholder="0"></div><div><label>TOTAL</label><input id="tt" inputmode="decimal" placeholder="0"></div></div></div>
+<div class="navybar"><div class="nb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg></span><span>TR +</span><input id="o1" inputmode="numeric"><span>min</span></div><div class="vs2"></div>
+<div class="nb"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>PR/PO +</span><input id="o2" inputmode="numeric"><span>min</span></div></div>
+<div class="subrow"><b id="ftitle">Fuel order · FLT PLAN</b><button class="pbtn" id="fbtn">메일 확인</button></div><div class="dstat" id="fstat"></div><div id="fbody"></div>
+<div class="schb noswipe"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div></section>
+
+<section class="page" id="p-defer"><h2 class="pt">DEFER STATUS</h2>
+<div class="c2 acrow" style="margin-top:0"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>AIRCRAFT</span></div><div class="vsep"></div><div class="acs" id="ac-d"></div></div>
+<div class="df"><div class="dh"><b id="dtitle">Defer Status</b><button id="dbtn">DEFER 조회</button></div><div class="dstat" id="dstat"></div><div id="dbody"></div></div></section>
+
+<section class="page" id="p-cms"><h2 class="pt">CMS WARNING</h2>
+<div class="c2 acrow" style="margin-top:0"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>AIRCRAFT</span></div><div class="vsep"></div><div class="acs" id="ac-c"></div></div>
+<div class="df"><div class="dh"><b id="ctitle">CMS Warning</b><button id="cbtn">CMS 조회</button></div><div class="dstat" id="cstat"></div><div id="cbody"></div></div></section>
+</main></div>
+<nav id="nav"><button data-p="main" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Main</span></button><button data-p="transit"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Transit</span></button><button data-p="defer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg><span>Defer</span></button><button data-p="cms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z M12 10v5M12 18v.5"/></svg><span>CMS</span></button></nav>
+<div class="tsbox"><button id="tsm">A−</button><span id="tsl">100%</span><button id="tsp">A+</button></div>
 <script>
 var INIT=["RF312/311","RF318/317","RF306/305"],cur=0,zone="utc",day=new Date(),S={recs:{},cfg:[{from:0,flights:INIT.slice()}],unit:"kg"};
 var K=2.20462,$=function(i){return document.getElementById(i)};
@@ -187,31 +276,35 @@ function mins(s){var m=/^(\d{1,2}):?(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[
 function fmt(m){m=((m%1440)+1440)%1440;return p2(Math.floor(m/60))+":"+p2(m%60)}
 function sg(n){return(n>=0?"+":"")+n}
 function offs(r){return[r.o1==null?25:r.o1,r.o2==null?76:r.o2]}
-function num(v){var n=parseFloat(v);return isNaN(n)?null:n}
+function num(v){var n=parseFloat(String(v).replace(/,/g,""));return isNaN(n)?null:n}
 function toDisp(kg){if(kg==null)return"";return S.unit=="kg"?String(Math.round(kg*10)/10):String(Math.round(kg*K))}
 function fromDisp(v){var n=num(v);if(n==null)return null;return S.unit=="kg"?n:n/K}
-function renderTop(){var fl=flights();if(cur>=fl.length)cur=fl.length-1;var b=$("fl");b.innerHTML="";
-var fs=Math.max(8,Math.min(12,Math.floor(300/(fl.length+0.5)/5.6)));
-fl.forEach(function(n,i){var c=document.createElement("div");c.className="col"+(i==cur?" sel":"");
-var x=document.createElement("button");x.className="fb"+(i==cur?" on":"");var pp=n.split("/"),w=document.createElement("span");w.className="fn";var s1=document.createElement("span");s1.textContent=pp[0];var s2=document.createElement("span");s2.className="fs";s2.textContent=pp[1]||"";w.appendChild(s1);w.appendChild(s2);x.appendChild(w);x.style.fontSize=fs+"px";x.onclick=function(){cur=i;resetDel();sel()};
-var r=document.createElement("input");r.className="regi"+(i==cur?" on":"");r.placeholder="Reg";r.maxLength=8;r.setAttribute("inputmode","numeric");r.value=rec(i).reg||"";r.setAttribute("data-i",i);
+function mark(){[].forEach.call(document.querySelectorAll(".fchip"),function(x,i){x.classList.toggle("on",i==cur)});
+[].forEach.call(document.querySelectorAll(".acin"),function(r){var i=+r.getAttribute("data-i");r.parentNode.classList.toggle("on",i==cur);r.readOnly=(i!=cur)});
+var on=document.querySelector(".fchip.on");if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
+function flChips(){var b=$("flchips");b.innerHTML="";flights().forEach(function(n,i){var p=n.split("/"),x=document.createElement("button"),a=document.createElement("div"),c=document.createElement("div");x.className="fchip";a.textContent=p[0];c.textContent=p[1]?((/^\d+$/.test(p[1])?"RF":"")+p[1]):"";x.appendChild(a);x.appendChild(c);x.onclick=function(){cur=i;resetDel();sel()};b.appendChild(x)})}
+function syncReg(i,src){[].forEach.call(document.querySelectorAll('.acin[data-i="'+i+'"]'),function(e){if(e!==src)e.value=rec(i).reg||""})}
+function acRow(box){box.innerHTML="";flights().forEach(function(n,i){var c=document.createElement("div"),r=document.createElement("input");c.className="act";r.className="acin";r.placeholder="----";r.maxLength=8;r.setAttribute("inputmode","numeric");r.value=rec(i).reg||"";r.setAttribute("data-i",i);
 r.addEventListener("focus",function(){if(cur!=i){cur=i;resetDel();sel()}});
-r.addEventListener("input",function(){r.value=r.value.toUpperCase();rec(i).reg=r.value;save();if(i==cur){renderDefer();renderCms()}});
-c.appendChild(x);c.appendChild(r);b.appendChild(c)});
-var c=document.createElement("div");c.className="col addc";var a=document.createElement("button");a.className="fb add";a.textContent="＋";
-a.onclick=function(){var r=$("addrow");r.style.display=r.style.display=="flex"?"none":"flex";$("newfl").focus()};var dl=document.createElement("button");dl.id="del";dl.className="fb add del"+(armed?" warn":"");dl.textContent=armed?"✓":"－";dl.onclick=delClick;c.appendChild(a);if(fl.length>1)c.appendChild(dl);b.appendChild(c);
-$("dt").textContent=p2(day.getDate())+"-"+M[day.getMonth()]+"-"+String(day.getFullYear()).slice(2);$("dow").textContent=["SUN","MON","TUE","WED","THU","FRI","SAT"][day.getDay()];
-corner();loadLower()}
-function corner(){$("grp").className="grp"+(cur==0?" tl0":"")}
-function sel(){[].forEach.call(document.querySelectorAll("#fl .col:not(.addc)"),function(x,i){x.className="col"+(i==cur?" sel":"")});corner();var bs=document.querySelectorAll(".fb:not(.add)");[].forEach.call(bs,function(x,i){x.className="fb"+(i==cur?" on":"")});[].forEach.call(document.querySelectorAll(".regi"),function(x,i){x.className="regi"+(i==cur?" on":"")});loadLower()}
+r.addEventListener("input",function(){r.value=r.value.toUpperCase();rec(i).reg=r.value;save();syncReg(i,r);if(i==cur){renderDefer();renderCms();renderMain()}});
+c.appendChild(r);box.appendChild(c)})}
+function renderTop(){var fl=flights();if(cur>=fl.length)cur=fl.length-1;if(cur<0)cur=0;
+$("dt").textContent=p2(day.getDate())+" "+M[day.getMonth()]+" "+day.getFullYear();$("dow").textContent=["SUN","MON","TUE","WED","THU","FRI","SAT"][day.getDay()];
+flChips();["ac-t","ac-d","ac-c"].forEach(function(id){acRow($(id))});mark();loadLower()}
+function sel(){mark();loadLower()}
+function cm(v){if(v===""||v==null)return"";var n=+String(v).replace(/,/g,"");return isNaN(n)?String(v):n.toLocaleString("en-US",{maximumFractionDigits:1})}
+function nowMin(){var n=new Date(),h,m,s;if(zone=="utc"){h=n.getUTCHours();m=n.getUTCMinutes();s=n.getUTCSeconds()}else if(zone=="kst"){var k=new Date(n.getTime()+9*36e5);h=k.getUTCHours();m=k.getUTCMinutes();s=k.getUTCSeconds()}else{h=n.getHours();m=n.getMinutes();s=n.getSeconds()}return h*60+m+s/60}
+function updProg(){var f=$("trfill");if(!f)return;var r=rec(),a=mins(r.t1),b=mins(r.t2),t=new Date(),isT=dk()==t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate(),p=0;
+if(isT&&a!=null&&b!=null){var tot=((b-a)%1440+1440)%1440,d=((nowMin()-a+720+1440)%1440)-720;p=tot?Math.max(0,Math.min(1,d/tot)):0}f.style.width=Math.round(p*100)+"%"}
 function loadLower(){var r=rec();recompute();renderDefer();renderCms();renderFo();["t1","t2","t3"].forEach(function(f){$(f).value=r[f]||""});
-var o=offs(r);$("o1").value=o[0];$("o2").value=o[1];$("rm").value=toDisp(num(r.rm));$("tt").value=toDisp(num(r.tt));$("od").value=toDisp(num(r.od));var fn2=flights()[cur],sc=(S.sch&&S.sch[fn2])||SCH[fn2]||["",""];$("s1").textContent=sc[0]||"";$("s2").textContent=sc[1]||"";$("unit").textContent=S.unit.toUpperCase();lbl();calc()}
+var o=offs(r);$("o1").value=o[0];$("o2").value=o[1];$("rm").value=cm(toDisp(num(r.rm)));$("tt").value=cm(toDisp(num(r.tt)));$("od").value=cm(toDisp(num(r.od)));
+var fn2=flights()[cur],sc=(S.sch&&S.sch[fn2])||SCH[fn2]||["",""];$("s1").textContent=sc[0]||"";$("s2").textContent=sc[1]||"";$("unit").textContent=S.unit.toUpperCase();lbl();calc();updProg();renderMain()}
 var SCH={"RF312/311":["CJJ 08:15 → KIX 09:55","KIX 11:00 → CJJ 12:45"],"RF318/317":["CJJ 16:40 → KIX 18:30","KIX 19:20 → CJJ 21:05"],"RF306/305":["CJJ 17:40 → KIX 19:20","KIX 20:20 → CJJ 22:15"]};
 if(S.sch)Object.keys(S.sch).forEach(function(k){S.sch[k]=S.sch[k].map(function(x){return String(x).replace(/청주/g,"CJJ").replace(/오사카/g,"KIX")})});
 function lbl(){}
 ["s1","s2"].forEach(function(id){var e=$(id);e.addEventListener("input",function(){S.sch=S.sch||{};var f=flights()[cur],o=(S.sch[f]||SCH[f]||["",""]).slice();o[id=="s1"?0:1]=e.textContent;S.sch[f]=o;save()});e.addEventListener("keydown",function(ev){if(ev.key=="Enter")ev.preventDefault()})});
-function calc(){var a=num($("rm").value),b=num($("tt").value);$("sv").value=a==null||b==null?"":String(Math.round((b-a)*10)/10);fit4()}
-function fit4(){["od","rm","sv","tt"].forEach(function(id){var e=$(id);if(!e)return;var n=e.value.length;e.style.fontSize=n>9?"8px":n>8?"9px":n>7?"10px":n>6?"11px":""})}
+function calc(){var a=num($("rm").value),b=num($("tt").value);$("sv").value=a==null||b==null?"":cm(String(Math.round((b-a)*10)/10));fit4()}
+function fit4(){["od","rm","sv","tt"].forEach(function(id){var e=$(id);if(!e)return;var n=e.value.length;e.style.fontSize=n>8?"14px":n>7?"16px":n>6?"19px":""})}
 function recompute(){var r=rec(),a=mins(r.t1);if(a==null){r.t2=r.t3="";$("t2").value=$("t3").value="";return}var o=offs(r);r.t2=fmt(a+o[0]);r.t3=fmt(a+o[1]);$("t2").value=r.t2;$("t3").value=r.t3}
 $("t1").addEventListener("input",function(){var v=$("t1").value;rec().t1=v;if(mins(v)!=null&&v.replace(/\D/g,"").length==4)recompute();save()});
 ["t1","t2","t3"].forEach(function(f){$(f).addEventListener("change",function(){var v=$(f).value.replace(/\D/g,"");var r=rec();if(v.length==4){$(f).value=v.slice(0,2)+":"+v.slice(2)}r[f]=$(f).value;
@@ -221,19 +314,19 @@ var a=mins(r.t1);if(f=="t1"){recompute()}else if(a!=null&&mins(r[f])!=null){var 
 $("unit").onclick=function(){S.unit=S.unit=="kg"?"lbs":"kg";save();loadLower()};
 function addFlight(){var n=$("newfl").value.trim().toUpperCase();if(!n)return;applyFrom(function(l){return l.indexOf(n)<0?l.concat([n]):l});cur=flights().indexOf(n);$("newfl").value="";$("addrow").style.display="none";renderTop()}
 $("addok").onclick=addFlight;$("newfl").addEventListener("keydown",function(e){if(e.key=="Enter")addFlight()});
-var HINT="";var armed=false;function resetDel(){armed=false;var d=$("del");if(d){d.textContent="－";d.classList.remove("warn")}$("hint").textContent=HINT}
-function delClick(){var n=flights()[cur];if(!armed){armed=true;$("del").textContent="✓";$("del").classList.add("warn");$("hint").textContent="한 번 더 누르면 "+n+" 삭제 (오늘부터)";return}
+var armed=false;function resetDel(){armed=false;var d=$("del");if(d)d.classList.remove("warn");$("hint").textContent=""}
+function delClick(){var fl=flights();if(fl.length<2)return;var n=fl[cur];if(!armed){armed=true;$("del").classList.add("warn");$("hint").textContent="한 번 더 누르면 "+n+" 삭제 (오늘부터)";return}
 applyFrom(function(l){return l.filter(function(x){return x!=n})});resetDel();renderTop()}
 function move(n){day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+n);resetDel();renderTop()}
 
-var sx=0,sy=0;document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-document.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});
+var sx=0,sy=0,ns=false;document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;var t=e.target;ns=!!(t&&t.closest&&t.closest(".noswipe,input,[contenteditable],#hd,#nav"))},{passive:true});
+document.addEventListener("touchend",function(e){if(ns)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});
 [].forEach.call(document.querySelectorAll(".zrow button"),function(b){b.onclick=function(){zone=b.dataset.z;[].forEach.call(document.querySelectorAll(".zrow button"),function(x){x.className=x==b?"on":""});tick()}});
 function tick(){var n=new Date(),h,m,s;
 if(zone=="utc"){h=n.getUTCHours();m=n.getUTCMinutes();s=n.getUTCSeconds()}
 else if(zone=="kst"){var k=new Date(n.getTime()+9*36e5);h=k.getUTCHours();m=k.getUTCMinutes();s=k.getUTCSeconds()}
 else{h=n.getHours();m=n.getMinutes();s=n.getSeconds()}
-$("clk").textContent=p2(h)+":"+p2(m)+":"+p2(s)}
+$("clk").textContent=p2(h)+":"+p2(m)+":"+p2(s);updProg()}
 var DF=null;try{DF=JSON.parse(localStorage.getItem("rfdefer")||"null")}catch(e){}
 var SEC=["1. MEL (Flight Maintenance Log)","2. MEL (Cabin Maintenance Log)","3. CDL","4. NEF & MCM"];
 function dv(c,t){var d=document.createElement("div");d.className=c;if(t!=null)d.textContent=t;return d}
@@ -249,7 +342,7 @@ var r=sec==3?{issue:c[0],fml:"",mal:c[1],cat:c[2],no:c[3],m:c[4],due:c[5]}:{issu
 r.sec=sec;r.reg=reg;rows.push(r)});return rows}
 /* ===== MEL (PDF에서 만든 mel-data.json) ===== */
 var MEL=null,MELP=null;
-function titleRx(t){var alts=[],X=function(x){return x.replace(/[.*+?^${}()|\\\/\-\[\]]/g,"\\$&")},u=t.replace(/[\ue000-\uf8ff]/g,"").trim().toUpperCase().replace(/((?:\d+(?:\+\d+)*)|[A-Z])((?:\([^()]+\))+)/g,function(m,a,b){alts.push([a].concat(b.slice(1,-1).split(")(")));return "\u0001"+(alts.length-1)+"\u0002"});
+function titleRx(t){var alts=[],X=function(x){return x.replace(/[.*+?^${}()|\\\/\-\[\]]/g,"\\$&")},u=t.replace(/[\ue000-\uf8ff]/g,"").trim().toUpperCase().replace(/((?:\d+(?:\+\d+)*)|[A-Z]+)((?:\([^()]+\))+)/g,function(m,a,b){alts.push([a].concat(b.slice(1,-1).split(")(")));return "\u0001"+(alts.length-1)+"\u0002"});
 var esc=X(u).replace(/\s+/g,"\\s*").replace(/\u0001(\d+)\u0002/g,function(m,i){return "(?:"+alts[i].map(X).join("|")+")"});
 return new RegExp("(^|[^A-Z0-9])"+esc+"($|[^A-Z0-9])")}
 function melLoad(){if(MEL)return Promise.resolve(MEL);if(MELP)return MELP;
@@ -301,8 +394,8 @@ if(mode=="defer"){var m=/(\d\d[-–]\d\d[-–]\d\d(?:[-–]\d\d)?[A-Z]?)/.exec(n
 else{var es=findEntries(text,reg);if(es.list.length)es.list.forEach(function(e){panel.appendChild(melEntryNode(e,reg))});else panel.appendChild(dv("none",es.any?"MEL Entries에는 있지만 이 기번(HL"+reg+")에는 해당하지 않아요":"MEL 문서에서 일치하는 항목을 찾지 못했어요"))}
 }).catch(function(e){panel.textContent=errMsg(e)})}}
 var OPEN=[false,false,false,false];
-function renderDefer(){var b=$("dbody");b.innerHTML="";var reg=rec().reg||"",dg=reg.replace(/\D/g,"");
-$("dtitle").textContent="DEFER 현황"+(reg?" · "+reg:"");
+function renderDefer(){renderMain();var b=$("dbody");b.innerHTML="";var reg=rec().reg||"",dg=reg.replace(/\D/g,"");
+$("dtitle").textContent="Defer Status"+(reg?" · "+reg:"");
 if(!DF){stat("DEFER 조회 버튼을 눌러 메일을 불러오세요");return}
 if(!dg){stat((DF.subject||"")+" · Reg를 입력하세요");return}
 var tm="";try{tm=new Date(DF.at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}catch(e){}
@@ -354,7 +447,7 @@ function parseCms(g){var t=g.plaintextBody||"",f={},re=/\|\s*#+\s*([^|]+?)\s*\|\
 while((m=re.exec(t)))f[m[1].trim()]=m[2].replace(/\[\s*([^\]]*?)\s*\]\([^)]*\)/g,"$1").trim();
 var sm=/^(\w+)\s*-\s*HL\d+\s*-\s*.*?CMS WARNING\s*-\s*(.*)$/i.exec(g.subject||"");
 return{pri:(sm&&sm[1])||f["Priority"]||"",warn:(sm&&sm[2])||f["WARNING"]||"",date:g.date||"",fn:f["FlightNumber"]||"",ft:f["From/To"]||"",ata:f["ATA"]||"",occ:(f["Occurrences"]||"").replace(/^\.+/,""),rt:f["Report type"]||""}}
-function renderCms(){var b=$("cbody");b.innerHTML="";var key=cmsKey();$("ctitle").textContent="CMS Warning"+(key?" · "+key:"");
+function renderCms(){renderMain();var b=$("cbody");b.innerHTML="";var key=cmsKey();$("ctitle").textContent="CMS Warning"+(key?" · "+key:"");
 if(!key){cstat("Reg를 입력하세요");return}
 var c=CMS[key];if(!c){cstat("CMS 조회 버튼을 눌러 메일을 불러오세요");return}
 var n={};c.items.forEach(function(x){var p=(x.pri||"").toUpperCase();n[p]=(n[p]||0)+1});
@@ -408,13 +501,13 @@ $("fbtn").onclick=loadFo;
 
 
 
-$("zbtn").onclick=function(){zone=zone=="utc"?"kst":zone=="kst"?"local":"utc";$("zbtn").textContent=zone=="local"?"Local":zone.toUpperCase();tick()};
+$("zbtn").onclick=function(){zone=zone=="utc"?"kst":zone=="kst"?"local":"utc";$("ztxt").textContent=zone=="local"?"Local":zone.toUpperCase();tick();updProg()};
 function monthMove(n){var y=day.getFullYear(),m=day.getMonth()+n,d=day.getDate(),last=new Date(y,m+1,0).getDate();day=new Date(y,m,Math.min(d,last));resetDel();renderTop()}
-(function(){var el=document.querySelector(".top"),sy=0,sx=0,lt=0;
+(function(){var el=$("hd"),sy=0,sx=0,lt=0;
 el.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 el.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))monthMove(dy<0?1:-1)},{passive:true});
 el.addEventListener("wheel",function(e){e.preventDefault();var t=Date.now();if(t-lt<250)return;lt=t;monthMove(e.deltaY>0?1:-1)},{passive:false})})();
-var TS=parseFloat((function(){try{return localStorage.getItem("rf_scale")}catch(e){return null}})());if(!(TS>0))TS=1.25;
+var TS=parseFloat((function(){try{return localStorage.getItem("rf_scale")}catch(e){return null}})());if(!(TS>0))TS=1;
 function fitZoom(){var w=window.innerWidth||document.documentElement.clientWidth,base=w>600?Math.min(1.8,w/560):1;document.documentElement.style.zoom=base*TS;document.body.style.transform="";var l=$("tsl");if(l)l.textContent=Math.round(TS*100)+"%"}
 function tsStep(d){TS=Math.max(0.8,Math.min(2.2,Math.round((TS+d)*100)/100));try{localStorage.setItem("rf_scale",TS)}catch(e){}fitZoom()}
 window.addEventListener("resize",fitZoom);fitZoom();
@@ -470,5 +563,26 @@ $("gopen").onclick=function(){gpanel(true)};gpanel(!gId());
 $("gsave").onclick=function(){var v=$("gcid").value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok");sessionStorage.removeItem("rf_gtok")}catch(e){}GTOKEN=null;gst(v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요.")};
 $("gtest").onclick=async function(){gst("확인 중...");try{var p=await gapi("profile",{});gst("연결됨: "+p.emailAddress);try{localStorage.setItem("rf_gemail",p.emailAddress)}catch(x){}setTimeout(function(){gpanel(false)},1500)}catch(e){gst(errMsg(e)+(e&&e.message&&e.code!="no_client"?" ("+e.message+")":""))}};
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
-setInterval(tick,1000);tick();renderTop();
+
+/* ===== v2: pages, main summary, controls ===== */
+var PAGE="main";
+function showPage(n){PAGE=n;[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id=="p-"+n)});[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.classList.toggle("on",b.dataset.p==n)});window.scrollTo(0,0);try{sessionStorage.setItem("rf_page",n)}catch(e){}if(n=="transit")mark()}
+[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.onclick=function(){showPage(b.dataset.p)}});
+[].forEach.call(document.querySelectorAll(".mcard"),function(c){c.addEventListener("click",function(e){if(e.target.closest("button"))return;showPage(c.dataset.go)})});
+$("mm-dbtn").onclick=function(e){e.stopPropagation();loadDefer()};$("mm-cbtn").onclick=function(e){e.stopPropagation();loadCms()};
+$("flprev").onclick=function(){var n=flights().length;cur=(cur-1+n)%n;resetDel();sel()};$("flnext").onclick=function(){var n=flights().length;cur=(cur+1)%n;resetDel();sel()};
+$("addbtn").onclick=function(){var r=$("addrow");r.style.display=r.style.display=="flex"?"none":"flex";if(r.style.display=="flex")$("newfl").focus()};$("del").onclick=delClick;
+["od","rm","tt"].forEach(function(f){var e=$(f);e.addEventListener("focus",function(){e.value=e.value.replace(/,/g,"");if(e.select)e.select()});e.addEventListener("blur",function(){e.value=cm(e.value.replace(/,/g,""));fit4()})});
+function renderMain(){if(!$("mm-flt"))return;var r=rec(),f=flights()[cur]||"",pp=f.split("/"),reg=(r.reg||"").replace(/\D/g,"");
+$("mm-flt").textContent=pp[0]+(pp[1]?" / "+(/^\d+$/.test(pp[1])?"RF":"")+pp[1]:"");$("mm-reg").textContent=reg?"HL"+reg:"기번 미입력";
+var a1=mins(r.t1);$("mm-tr").textContent="RAMP IN "+(a1==null?"--:--":fmt(a1))+"  ·  TR "+(r.t2||"--:--")+"  ·  PR/PO "+(r.t3||"--:--");
+var rm=num(r.rm),tt=num(r.tt),sv=rm==null||tt==null?"-":cm(toDisp(tt-rm));
+$("mm-fuel").textContent="ORDER "+(r.od==null?"-":cm(toDisp(num(r.od))))+"  ·  REMAIN "+(rm==null?"-":cm(toDisp(rm)))+"  ·  SERVICE "+sv+"  ·  TOTAL "+(tt==null?"-":cm(toDisp(tt)))+" "+S.unit.toUpperCase();
+var d=$("mm-df");if(!reg)d.textContent="기번을 입력하면 요약이 나와요";else if(!DF)d.textContent="조회 전 · 아래 버튼으로 불러오세요";
+else{var n=SEC.map(function(x,si){return DF.rows.filter(function(q){return q.sec==si&&q.reg.replace(/\D/g,"")==reg}).length}),tm="";try{tm=new Date(DF.at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}catch(e){}
+d.innerHTML="";d.appendChild(document.createTextNode("MEL-F "+n[0]+" · MEL-C "+n[1]+" · CDL "+n[2]+" · NEF/MCM "+n[3]));var sm=document.createElement("small");sm.textContent=(DF.subject||"")+" · "+tm+" 조회";d.appendChild(sm)}
+var c=$("mm-cm");if(!reg)c.textContent="기번을 입력하면 요약이 나와요";else{var cc=CMS["HL"+reg];if(!cc)c.textContent="조회 전 · 아래 버튼으로 불러오세요";else{var k={},nw=new Date(),tk=nw.getFullYear()+"-"+p2(nw.getMonth()+1)+"-"+p2(nw.getDate()),today=0;cc.items.forEach(function(x){var p=(x.pri||"").toUpperCase();k[p]=(k[p]||0)+1;if(kstDay(x.date)==tk)today++});
+c.innerHTML="";c.appendChild(document.createTextNode("HIGH "+(k.HIGH||0)+" · MEDIUM "+(k.MEDIUM||0)+" · LOW "+(k.LOW||0)+" · 오늘 "+today+"건"));var s2=document.createElement("small");s2.textContent="최근 30일 "+cc.items.length+"건";c.appendChild(s2)}}}
+setInterval(tick,1000);tick();renderTop();var pg="main";try{pg=sessionStorage.getItem("rf_page")||"main"}catch(e){}showPage(pg);
+
 </script></body></html>

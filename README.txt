@@ -1,3 +1,8 @@
+Transit - 설치형 웹앱 (Main / Transit / Defer Status / CMS Warning)
+- 하단 탭으로 4개 페이지를 오갑니다. 헤더(날짜·시계·UTC)는 모든 페이지가 공통입니다.
+- Google 연동은 Main 페이지 아래쪽에서 한 번만 하면 Defer Status, CMS Warning, Fuel order가 모두 같은 로그인을 씁니다.
+- 파일은 전체를 저장소에 올리세요 (index.html, mel-data.json, pdf.min.js, pdf.worker.min.js, sw.js, manifest.webmanifest, icon-*.png).
+
 RF Flight Tool - 설치형 웹앱(PWA) + Google(Gmail) 직접 연동
 
 === 1. GitHub Pages로 올리기 ===
