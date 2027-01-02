@@ -209,16 +209,37 @@ main{padding:0 12px}.page{display:none}.page.on{display:block}
 .gset{margin-top:14px}.gopenrow{margin-top:14px}.melnote{margin-top:12px}
 .schb{margin-top:14px}
 .noswipe{touch-action:pan-x pan-y}
+
+.darr{background:rgba(255,255,255,.22);border:0;color:#fff;width:26px;height:22px;border-radius:8px;font-size:11px;padding:0;line-height:1;flex:none}.dl{align-items:center}
+.flsc{overflow:visible!important;gap:6px!important}.fchip{flex:1 1 0!important;min-width:0;padding:6px 2px!important}
+.flrow{gap:6px}.flrow .lab{min-width:46px}
+.tcol input{font-size:clamp(22px,7vw,32px)}.f4g input{font-size:clamp(16px,5vw,22px)}
+.noterow{display:flex;align-items:center;gap:10px;padding:10px 14px}.noterow label{font-size:12px;font-weight:900;color:var(--mut)}.noterow input{flex:1;min-width:0;border:0;border-bottom:1.5px dashed var(--bd);background:transparent;color:var(--tx);font-size:13px;font-weight:700;padding:4px 2px;outline:none;border-radius:0}
+.mtl{margin-top:8px}.mtlh,.mtlr{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.1fr 34px;gap:4px;align-items:center}
+.mth2{font-size:10px;color:var(--mut);font-weight:800;text-align:center}.mth2:first-child{text-align:left}
+.mtlr{padding:7px 4px;border-top:1px solid var(--bd);border-radius:10px}.mtlr.on{background:rgba(31,157,70,.10)}
+.mtlr>div{font-size:12.5px;font-weight:800;text-align:center;min-width:0;overflow-wrap:anywhere}.mtlr>div:first-child{text-align:left}
+.xb{border:1.5px solid var(--bd);background:var(--card);color:var(--red);border-radius:8px;height:28px;font-size:12px;font-weight:900;padding:0}.xb.warn{background:var(--red);color:#fff;border-color:var(--red)}.xb:disabled{opacity:.3}
+.mtadd{display:flex;gap:6px;margin-top:10px}.mtadd input{flex:1;min-width:0;font-size:13px;text-transform:uppercase;border:1.5px solid var(--bd);border-radius:10px;padding:7px 8px;background:transparent;color:var(--tx);font-weight:700;text-align:left}.mtadd button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:0 12px;font-weight:800;font-size:12px;white-space:nowrap}
+.scctl{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 10px}.scctl b{font-size:22px;font-weight:900}.scctl button{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--tx);box-shadow:var(--sh);font-size:13px;padding:0}
+.scmo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.scmo button{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:6px 0;font-weight:900;font-size:13px;color:var(--tx)}.scmo button small{display:block;font-size:9px;color:var(--mut);font-weight:700;min-height:11px}.scmo button.on{border-color:var(--ac);background:rgba(31,157,70,.12)}
+.sctbl{margin-top:12px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:6px 8px}
+.scr{display:grid;grid-template-columns:40px minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.5fr);gap:4px;align-items:center;padding:6px 0;border-top:1px solid var(--bd);font-size:11px;font-weight:800}
+.scr.h{border-top:0;font-size:9.5px;color:var(--mut);font-weight:900}.scr>div{min-width:0;overflow-wrap:anywhere;text-align:center}.scr>div:first-child{text-align:left;cursor:pointer;color:var(--ac)}
+.scr input{width:100%;min-width:0;border:0;border-bottom:1.5px dashed var(--bd);background:transparent;color:var(--tx);font-size:11px;font-weight:700;padding:3px 0;outline:none;border-radius:0;text-align:left}
+.scadd{display:block}.scadd b{font-size:13px;font-weight:900}.scf{display:flex;gap:6px;margin-top:8px}.scf input,.scf select{flex:1;min-width:0;border:1.5px solid var(--bd);border-radius:10px;padding:7px 8px;background:transparent;color:var(--tx);font-size:13px;font-weight:700;text-align:left}.scf button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:800}
+.it .g{grid-template-columns:repeat(3,minmax(0,1fr))}.page{overflow-wrap:anywhere}
+#nav button{font-size:11px}
 </style></head><body>
 <div id="app">
 <header class="hd" id="hd"><div class="hdw"><svg viewBox="0 0 240 120"><path fill="#fff" d="M0 60 L170 6 Q196 0 222 12 L240 22 L188 40 L120 66 L64 86 Z"/></svg></div>
 <div class="brand">Aero<i>.</i>K</div><div class="vs"></div>
-<div class="dcw"><div class="dl"><span id="dt"></span><span id="dow"></span></div><div class="clk" id="clk">--:--:--</div></div>
+<div class="dcw"><div class="dl"><button class="darr" id="dprev" aria-label="prev day">◀</button><span id="dt"></span><span id="dow"></span><button class="darr" id="dnext" aria-label="next day">▶</button></div><div class="clk" id="clk">--:--:--</div></div>
 <button class="zchip" id="zbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="ztxt">UTC</span></button></header>
 <main>
 <section class="page on" id="p-main"><h2 class="pt">MAIN</h2>
 <div class="mcard" data-go="transit"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><b>Transit</b><span class="go">열기 ›</span></div>
-<div class="mv"><span id="mm-flt">-</span> · <span id="mm-reg">-</span><small id="mm-tr"></small><small id="mm-fuel"></small></div></div>
+<div class="mtl" id="mm-tl"></div><div class="mtadd"><input id="mm-newfl" placeholder="편명 추가 (예: RF302/301)" maxlength="14"><button id="mm-addok">＋ 추가</button></div></div>
 <div class="mcard" data-go="defer"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg></span><b>Defer Status</b><span class="go">열기 ›</span></div>
 <div class="mv" id="mm-df">-</div><div class="mrow2"><button id="mm-dbtn">DEFER 조회</button></div></div>
 <div class="mcard" data-go="cms"><div class="mh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z M12 10v5M12 18v.5"/></svg></span><b>CMS Warning</b><span class="go">열기 ›</span></div>
@@ -231,7 +252,7 @@ main{padding:0 12px}.page{display:none}.page.on{display:block}
 
 <section class="page" id="p-transit">
 <div class="c2"><div class="flrow"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>FLIGHT</span></div><div class="vsep"></div>
-<button class="arr" id="flprev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="flsc noswipe" id="flchips"></div><button class="arr" id="flnext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="flsc noswipe" id="flchips"></div>
 <div class="pm"><button class="rb" id="addbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="rb" id="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
 <div class="addrow" id="addrow"><input id="newfl" placeholder="편명 (예: RF302/301)" maxlength="14"><button id="addok">추가</button></div><div class="hint" id="hint"></div></div>
 <div class="c2 acrow"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>AIRCRAFT</span></div><div class="vsep"></div><div class="acs" id="ac-t"></div></div>
@@ -244,6 +265,7 @@ main{padding:0 12px}.page{display:none}.page.on{display:block}
 <div><label>SERVICE</label><input id="sv" class="sv" readonly tabindex="-1" placeholder="0"></div><div><label>TOTAL</label><input id="tt" inputmode="decimal" placeholder="0"></div></div></div>
 <div class="navybar"><div class="nb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg></span><span>TR +</span><input id="o1" inputmode="numeric"><span>min</span></div><div class="vs2"></div>
 <div class="nb"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>PR/PO +</span><input id="o2" inputmode="numeric"><span>min</span></div></div>
+<div class="c2 noterow"><label>NOTE</label><input id="note" placeholder="노트 (예: 기재 변경, 지연 사유)" maxlength="120"></div>
 <div class="subrow"><b id="ftitle">Fuel order · FLT PLAN</b><button class="pbtn" id="fbtn">메일 확인</button></div><div class="dstat" id="fstat"></div><div id="fbody"></div>
 <div class="schb noswipe"><span class="sch"><div id="s1" contenteditable="true"></div><span>/</span><div id="s2" contenteditable="true"></div></span></div></section>
 
@@ -254,8 +276,12 @@ main{padding:0 12px}.page{display:none}.page.on{display:block}
 <section class="page" id="p-cms"><h2 class="pt">CMS WARNING</h2>
 <div class="c2 acrow" style="margin-top:0"><div class="lab"><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>AIRCRAFT</span></div><div class="vsep"></div><div class="acs" id="ac-c"></div></div>
 <div class="df"><div class="dh"><b id="ctitle">CMS Warning</b><button id="cbtn">CMS 조회</button></div><div class="dstat" id="cstat"></div><div id="cbody"></div></div></section>
+<section class="page" id="p-sched"><h2 class="pt">SCHEDULE</h2>
+<div class="scctl"><button id="sc-yp">◀</button><b id="sc-y"></b><button id="sc-yn">▶</button></div>
+<div class="scmo" id="sc-mo"></div><div class="dstat" id="sc-sum"></div><div class="sctbl" id="sc-tbl"></div>
+<div class="c2 scadd"><b>기록 · 노트 추가</b><div class="scf"><input type="date" id="sc-date"><select id="sc-fl"></select></div><div class="scf"><input id="sc-note" placeholder="노트" maxlength="120"><button id="sc-add">추가</button></div></div></section>
 </main></div>
-<nav id="nav"><button data-p="main" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Main</span></button><button data-p="transit"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Transit</span></button><button data-p="defer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg><span>Defer</span></button><button data-p="cms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z M12 10v5M12 18v.5"/></svg><span>CMS</span></button></nav>
+<nav id="nav"><button data-p="main" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Main</span></button><button data-p="transit"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Transit</span></button><button data-p="defer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l3 2M9.5 2.5h5M12 2.5v3"/></svg><span>Defer</span></button><button data-p="cms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z M12 10v5M12 18v.5"/></svg><span>CMS</span></button><button data-p="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Schedule</span></button></nav>
 <div class="tsbox"><button id="tsm">A−</button><span id="tsl">100%</span><button id="tsp">A+</button></div>
 <script>
 var INIT=["RF312/311","RF318/317","RF306/305"],cur=0,zone="utc",day=new Date(),S={recs:{},cfg:[{from:0,flights:INIT.slice()}],unit:"kg"};
@@ -295,7 +321,7 @@ function updProg(){var f=$("trfill");if(!f)return;var r=rec(),a=mins(r.t1),b=min
 if(isT&&a!=null&&b!=null){var tot=((b-a)%1440+1440)%1440,d=((nowMin()-a+720+1440)%1440)-720;p=tot?Math.max(0,Math.min(1,d/tot)):0}f.style.width=Math.round(p*100)+"%"}
 function loadLower(){var r=rec();recompute();renderDefer();renderCms();renderFo();["t1","t2","t3"].forEach(function(f){$(f).value=r[f]||""});
 var o=offs(r);$("o1").value=o[0];$("o2").value=o[1];$("rm").value=cm(toDisp(num(r.rm)));$("tt").value=cm(toDisp(num(r.tt)));$("od").value=cm(toDisp(num(r.od)));
-var fn2=flights()[cur],sc=(S.sch&&S.sch[fn2])||SCH[fn2]||["",""];$("s1").textContent=sc[0]||"";$("s2").textContent=sc[1]||"";$("unit").textContent=S.unit.toUpperCase();lbl();calc();updProg();renderMain()}
+var fn2=flights()[cur],sc=(S.sch&&S.sch[fn2])||SCH[fn2]||["",""];$("s1").textContent=sc[0]||"";$("s2").textContent=sc[1]||"";$("unit").textContent=S.unit.toUpperCase();lbl();calc();updProg();$("note").value=r.note||"";renderMain();renderSched()}
 var SCH={"RF312/311":["CJJ 08:15 → KIX 09:55","KIX 11:00 → CJJ 12:45"],"RF318/317":["CJJ 16:40 → KIX 18:30","KIX 19:20 → CJJ 21:05"],"RF306/305":["CJJ 17:40 → KIX 19:20","KIX 20:20 → CJJ 22:15"]};
 if(S.sch)Object.keys(S.sch).forEach(function(k){S.sch[k]=S.sch[k].map(function(x){return String(x).replace(/청주/g,"CJJ").replace(/오사카/g,"KIX")})});
 function lbl(){}
@@ -317,7 +343,7 @@ applyFrom(function(l){return l.filter(function(x){return x!=n})});resetDel();ren
 function move(n){day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+n);resetDel();renderTop()}
 
 var sx=0,sy=0,ns=false;document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;var t=e.target;ns=!!(t&&t.closest&&t.closest(".noswipe,input,[contenteditable],#hd,#nav"))},{passive:true});
-document.addEventListener("touchend",function(e){if(ns)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});
+document.addEventListener("touchend",function(e){if(ns)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)pageMove(dx<0?1:-1)},{passive:true});
 [].forEach.call(document.querySelectorAll(".zrow button"),function(b){b.onclick=function(){zone=b.dataset.z;[].forEach.call(document.querySelectorAll(".zrow button"),function(x){x.className=x==b?"on":""});tick()}});
 function tick(){var n=new Date(),h,m,s;
 if(zone=="utc"){h=n.getUTCHours();m=n.getUTCMinutes();s=n.getUTCSeconds()}
@@ -565,9 +591,9 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator
 var PAGE="main";
 function showPage(n){PAGE=n;[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id=="p-"+n)});[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.classList.toggle("on",b.dataset.p==n)});window.scrollTo(0,0);try{sessionStorage.setItem("rf_page",n)}catch(e){}if(n=="transit")mark()}
 [].forEach.call(document.querySelectorAll("#nav button"),function(b){b.onclick=function(){showPage(b.dataset.p)}});
-[].forEach.call(document.querySelectorAll(".mcard"),function(c){c.addEventListener("click",function(e){if(e.target.closest("button"))return;showPage(c.dataset.go)})});
+[].forEach.call(document.querySelectorAll(".mcard"),function(c){var h=c.querySelector(".mh");if(h)h.addEventListener("click",function(){showPage(c.dataset.go)})});
 $("mm-dbtn").onclick=function(e){e.stopPropagation();loadDefer()};$("mm-cbtn").onclick=function(e){e.stopPropagation();loadCms()};
-$("flprev").onclick=function(){var n=flights().length;cur=(cur-1+n)%n;resetDel();sel()};$("flnext").onclick=function(){var n=flights().length;cur=(cur+1)%n;resetDel();sel()};
+
 $("addbtn").onclick=function(){var r=$("addrow");r.style.display=r.style.display=="flex"?"none":"flex";if(r.style.display=="flex")$("newfl").focus()};$("del").onclick=delClick;
 ["od","rm","tt"].forEach(function(f){var e=$(f);e.addEventListener("focus",function(){e.value=e.value.replace(/,/g,"");if(e.select)e.select()});e.addEventListener("blur",function(){e.value=cm(e.value.replace(/,/g,""));fit4()})});
 function renderMain(){if(!$("mm-flt"))return;var r=rec(),f=flights()[cur]||"",pp=f.split("/"),reg=(r.reg||"").replace(/\D/g,"");
@@ -580,6 +606,60 @@ else{var n=SEC.map(function(x,si){return DF.rows.filter(function(q){return q.sec
 d.innerHTML="";d.appendChild(document.createTextNode("MEL-F "+n[0]+" · MEL-C "+n[1]+" · CDL "+n[2]+" · NEF/MCM "+n[3]));var sm=document.createElement("small");sm.textContent=(DF.subject||"")+" · "+tm+" 조회";d.appendChild(sm)}
 var c=$("mm-cm");if(!reg)c.textContent="기번을 입력하면 요약이 나와요";else{var cc=CMS["HL"+reg];if(!cc)c.textContent="조회 전 · 아래 버튼으로 불러오세요";else{var k={},nw=new Date(),tk=nw.getFullYear()+"-"+p2(nw.getMonth()+1)+"-"+p2(nw.getDate()),today=0;cc.items.forEach(function(x){var p=(x.pri||"").toUpperCase();k[p]=(k[p]||0)+1;if(kstDay(x.date)==tk)today++});
 c.innerHTML="";c.appendChild(document.createTextNode("HIGH "+(k.HIGH||0)+" · MEDIUM "+(k.MEDIUM||0)+" · LOW "+(k.LOW||0)+" · 오늘 "+today+"건"));var s2=document.createElement("small");s2.textContent="최근 30일 "+cc.items.length+"건";c.appendChild(s2)}}}
+
+/* ===== v3: page swipe, per-page zoom, schedule, main transit list ===== */
+var PAGES=["main","transit","defer","cms","sched"];
+var PS={main:1.2,transit:1,defer:1.2,cms:1.2,sched:1};try{var _p=JSON.parse(localStorage.getItem("rf_ps2")||"null");if(_p)for(var _k in _p)if(_p[_k]>0)PS[_k]=_p[_k]}catch(e){}
+function fitZoom(){var w=window.innerWidth||document.documentElement.clientWidth,base=w>600?Math.min(1.8,w/560):1,p=(PS&&PS[PAGE])||1,z=base*p;if(w>600)z=Math.min(z,w/540);$("app").style.zoom=z;document.documentElement.style.zoom="";document.body.style.transform="";var l=$("tsl");if(l)l.textContent=Math.round(p*100)+"%"}
+function tsStep(d){var p=PS[PAGE]||1;PS[PAGE]=Math.max(0.7,Math.min(2,Math.round((p+d)*100)/100));try{localStorage.setItem("rf_ps2",JSON.stringify(PS))}catch(e){}fitZoom()}
+function pageMove(d){var i=PAGES.indexOf(PAGE)+d;if(i<0||i>=PAGES.length)return;showPage(PAGES[i])}
+function showPage(n){PAGE=n;[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id=="p-"+n)});[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.classList.toggle("on",b.dataset.p==n)});
+fitZoom();if(n=="transit"){flChips();mark()}if(n=="sched"){SY=day.getFullYear();SM=day.getMonth();renderSched()}try{window.scrollTo(0,0)}catch(e){}try{sessionStorage.setItem("rf_page",n)}catch(e){}}
+function mark(){[].forEach.call(document.querySelectorAll(".fchip"),function(x,i){x.classList.toggle("on",i==cur)});var n=flights().length;
+[].forEach.call(document.querySelectorAll(".acin"),function(r){var i=+r.getAttribute("data-i");r.parentNode.classList.toggle("on",i==cur);r.readOnly=(i!=cur);r.style.fontSize=n>4?"15px":n>3?"19px":""})}
+function flChips(){var b=$("flchips");b.innerHTML="";var fl=flights(),n=fl.length,W=b.clientWidth||200,fs=Math.max(9,Math.min(15,(W-(n-1)*6)/n/3.4));
+fl.forEach(function(nm,i){var p=nm.split("/"),x=document.createElement("button"),a=document.createElement("div"),c=document.createElement("div");x.className="fchip";x.style.fontSize=fs+"px";a.textContent=p[0];c.textContent=p[1]?((/^\d+$/.test(p[1])?"RF":"")+p[1]):"";x.appendChild(a);x.appendChild(c);x.onclick=function(){cur=i;resetDel();sel()};b.appendChild(x)})}
+function addFlightName(v){var n=String(v||"").trim().toUpperCase();if(!n)return;applyFrom(function(l){return l.indexOf(n)<0?l.concat([n]):l});cur=flights().indexOf(n);renderTop()}
+function addFlight(){addFlightName($("newfl").value);$("newfl").value="";$("addrow").style.display="none"}
+$("mm-addok").onclick=function(e){e.stopPropagation();addFlightName($("mm-newfl").value);$("mm-newfl").value=""};
+$("mm-newfl").addEventListener("keydown",function(e){if(e.key=="Enter")$("mm-addok").click()});
+$("dprev").onclick=function(e){e.stopPropagation();move(-1)};$("dnext").onclick=function(e){e.stopPropagation();move(1)};
+$("note").addEventListener("input",function(){var r=rec();r.note=$("note").value;save();renderSched()});
+var mdel=-1,mtimer=null;
+function renderMainTL(){var box=$("mm-tl");if(!box)return;box.innerHTML="";var fl=flights(),hd=dv("mtlh");["편명","REG","RAMP IN","ORDER",""].forEach(function(h){hd.appendChild(dv("mth2",h))});box.appendChild(hd);
+fl.forEach(function(n,i){var r=rec(i),a=mins(r.t1),reg=(r.reg||"").replace(/\D/g,""),p=n.split("/"),row=dv("mtlr"+(i==cur?" on":""));
+row.appendChild(dv("",p[0]+(p[1]?" / "+(/^\d+$/.test(p[1])?"RF":"")+p[1]:"")));row.appendChild(dv("",reg?"HL"+reg:"-"));row.appendChild(dv("",a==null?"-":fmt(a)));row.appendChild(dv("",r.od==null?"-":cm(toDisp(num(r.od)))));
+var x=document.createElement("button");x.className="xb"+(mdel==i?" warn":"");x.textContent=mdel==i?"?":"✕";if(fl.length<2)x.disabled=true;
+x.onclick=function(e){e.stopPropagation();if(mdel!=i){mdel=i;clearTimeout(mtimer);mtimer=setTimeout(function(){mdel=-1;renderMainTL()},4000);renderMainTL();return}applyFrom(function(l){return l.filter(function(q){return q!=n})});mdel=-1;resetDel();renderTop()};
+row.appendChild(x);row.onclick=function(e){if(e.target.closest("button"))return;cur=i;resetDel();sel()};box.appendChild(row)})}
+function renderMain(){if(!$("mm-tl"))return;renderMainTL();var r=rec(),reg=(r.reg||"").replace(/\D/g,"");
+var d=$("mm-df");if(!reg)d.textContent="기번을 입력하면 요약이 나와요";else if(!DF)d.textContent="조회 전 · 아래 버튼으로 불러오세요";
+else{var n=SEC.map(function(x,si){return DF.rows.filter(function(q){return q.sec==si&&q.reg.replace(/\D/g,"")==reg}).length}),tm="";try{tm=new Date(DF.at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}catch(e){}
+d.innerHTML="";d.appendChild(document.createTextNode("MEL-F "+n[0]+" · MEL-C "+n[1]+" · CDL "+n[2]+" · NEF/MCM "+n[3]));var sm=document.createElement("small");sm.textContent=(DF.subject||"")+" · "+tm+" 조회";d.appendChild(sm)}
+var c=$("mm-cm");if(!reg)c.textContent="기번을 입력하면 요약이 나와요";else{var cc=CMS["HL"+reg];if(!cc)c.textContent="조회 전 · 아래 버튼으로 불러오세요";else{var k={},nw=new Date(),tk=nw.getFullYear()+"-"+p2(nw.getMonth()+1)+"-"+p2(nw.getDate()),today=0;cc.items.forEach(function(x){var p=(x.pri||"").toUpperCase();k[p]=(k[p]||0)+1;if(kstDay(x.date)==tk)today++});
+c.innerHTML="";c.appendChild(document.createTextNode("HIGH "+(k.HIGH||0)+" · MEDIUM "+(k.MEDIUM||0)+" · LOW "+(k.LOW||0)+" · 오늘 "+today+"건"));var s2=document.createElement("small");s2.textContent="최근 30일 "+cc.items.length+"건";c.appendChild(s2)}}}
+/* schedule */
+var SY=new Date().getFullYear(),SM=new Date().getMonth();
+function flightsAt(n){var f=S.cfg[0].flights;S.cfg.forEach(function(c){if(c.from<=n)f=c.flights});return f}
+function hasData(r){return !!(r&&(r.reg||r.t1||r.od!=null||r.note||r.pin))}
+function schedRows(y,m){var rows=[],pre=y*10000+(m+1)*100;Object.keys(S.recs).map(Number).filter(function(k){return k>pre&&k<pre+32}).sort(function(a,b){return a-b}).forEach(function(k){var dayR=S.recs[k],order=flightsAt(k).slice();Object.keys(dayR).forEach(function(f){if(order.indexOf(f)<0)order.push(f)});order.forEach(function(f){if(hasData(dayR[f]))rows.push({k:k,f:f,r:dayR[f]})})});return rows}
+function schedCounts(y){var c=[0,0,0,0,0,0,0,0,0,0,0,0];Object.keys(S.recs).forEach(function(k){k=+k;if(Math.floor(k/10000)!=y)return;var mo=Math.floor(k/100)%100-1;Object.keys(S.recs[k]).forEach(function(f){if(hasData(S.recs[k][f]))c[mo]++})});return c}
+function ymd(dt){return dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())}
+function fillSchedFl(){var v=$("sc-date").value,sel2=$("sc-fl");if(!v)return;var p=v.split("-"),k=(+p[0])*10000+(+p[1])*100+(+p[2]),keep=sel2.value;sel2.innerHTML="";flightsAt(k).forEach(function(f){var o=document.createElement("option");o.value=f;o.textContent=f;sel2.appendChild(o)});if(keep)sel2.value=keep}
+function jumpTo(k,f){day=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);var i=flights().indexOf(f);cur=i<0?0:i;resetDel();renderTop();showPage("transit")}
+function renderSched(){if(PAGE!="sched"||!$("sc-tbl"))return;$("sc-y").textContent=SY;var mo=$("sc-mo");mo.innerHTML="";var cn=schedCounts(SY);
+for(var m=0;m<12;m++){(function(m){var b=document.createElement("button"),sm=document.createElement("small");b.className=m==SM?"on":"";b.appendChild(document.createTextNode((m+1)+"월"));sm.textContent=cn[m]?cn[m]+"건":"";b.appendChild(sm);b.onclick=function(){SM=m;renderSched()};mo.appendChild(b)})(m)}
+var rows=schedRows(SY,SM);$("sc-sum").textContent=SY+"년 "+(SM+1)+"월 · "+rows.length+"건 · ORDER "+S.unit.toUpperCase();
+var t=$("sc-tbl");t.innerHTML="";var h=dv("scr h");["날짜","편명","REG","RAMP IN","ORDER","노트"].forEach(function(x){h.appendChild(dv("",x))});t.appendChild(h);
+if(!rows.length)t.appendChild(dv("none","이 달에 입력된 기록이 없어요"));
+rows.forEach(function(o){var r=o.r,k=o.k,dd=k%100,dt=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,dd),row=dv("scr"),a=mins(r.t1),reg=(r.reg||"").replace(/\D/g,"");
+var c0=dv("",p2(dd)+" "+["SUN","MON","TUE","WED","THU","FRI","SAT"][dt.getDay()]);c0.onclick=function(){jumpTo(k,o.f)};row.appendChild(c0);
+row.appendChild(dv("",o.f));row.appendChild(dv("",reg?"HL"+reg:"-"));row.appendChild(dv("",a==null?"-":fmt(a)));row.appendChild(dv("",r.od==null?"-":cm(toDisp(num(r.od)))));
+var c5=document.createElement("div"),ni=document.createElement("input");ni.value=r.note||"";ni.placeholder="노트";ni.maxLength=120;
+ni.addEventListener("input",function(){r.note=ni.value;save()});ni.addEventListener("change",function(){if(!ni.value.trim()&&!(r.reg||r.t1||r.od!=null)){r.pin=0;save();renderSched()}});c5.appendChild(ni);row.appendChild(c5);t.appendChild(row)});
+if(!$("sc-date").value)$("sc-date").value=ymd(day);fillSchedFl()}
+$("sc-yp").onclick=function(){SY--;renderSched()};$("sc-yn").onclick=function(){SY++;renderSched()};$("sc-date").addEventListener("change",fillSchedFl);
+$("sc-add").onclick=function(){var v=$("sc-date").value,f=$("sc-fl").value;if(!v||!f)return;var p=v.split("-"),k=(+p[0])*10000+(+p[1])*100+(+p[2]);S.recs[k]=S.recs[k]||{};var r=S.recs[k][f]=S.recs[k][f]||{};r.pin=1;var nt=$("sc-note").value.trim();if(nt)r.note=nt;save();$("sc-note").value="";SY=+p[0];SM=+p[1]-1;renderSched()};
 setInterval(tick,1000);tick();renderTop();var pg="main";try{pg=sessionStorage.getItem("rf_page")||"main"}catch(e){}showPage(pg);
 
 </script></body></html>
